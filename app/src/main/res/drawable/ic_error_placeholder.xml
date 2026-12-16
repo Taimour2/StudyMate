@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder/error image for Glide -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp" android:height="100dp"
+    android:viewportWidth="200" android:viewportHeight="100">
+    <rect android:width="200" android:height="100" android:color="#EEF2FF"/>
+    <path android:fillColor="@color/colorPrimary"
+        android:pathData="M85,30 L115,30 L115,70 L85,70 Z" />
+</vector>

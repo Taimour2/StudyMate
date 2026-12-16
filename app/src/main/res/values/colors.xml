@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="colorPrimary">#4F46E5</color>
+    <color name="colorPrimaryDark">#3730A3</color>
+    <color name="colorSecondary">#14B8A6</color>
+
+    <!-- Backgrounds -->
+    <color name="colorBackground">#F8FAFC</color>
+    <color name="colorSurface">#FFFFFF</color>
+
+    <!-- Text -->
+    <color name="colorTextPrimary">#111827</color>
+    <color name="colorTextSecondary">#6B7280</color>
+
+    <!-- Semantic -->
+    <color name="colorError">#EF4444</color>
+    <color name="colorPriorityHigh">#EF4444</color>
+    <color name="colorPriorityMedium">#F59E0B</color>
+    <color name="colorPriorityLow">#22C55E</color>
+
+    <!-- Priority badge backgrounds (10% alpha) -->
+    <color name="colorPriorityHighBg">#20EF4444</color>
+    <color name="colorPriorityMediumBg">#20F59E0B</color>
+    <color name="colorPriorityLowBg">#2022C55E</color>
+
+    <!-- Subject chip background -->
+    <color name="colorChipBg">#EEF2FF</color>
+    <color name="colorChipText">#4F46E5</color>
+
+    <!-- White / black -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- Splash / wave gradient stops -->
+    <color name="colorSplashStart">#3730A3</color>
+    <color name="colorSplashEnd">#4F46E5</color>
+
+    <!-- Dark-mode surface override (defined here, overridden in values-night) -->
+    <color name="colorSurfaceDark">#1E1E2E</color>
+    <color name="colorBackgroundDark">#12121F</color>
+</resources>

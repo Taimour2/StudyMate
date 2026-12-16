@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wave decoration for splash bottom -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="390dp"
+    android:height="120dp"
+    android:viewportWidth="390"
+    android:viewportHeight="120">
+
+    <path
+        android:fillColor="#334F46E5"
+        android:pathData="M0,60 Q97,20 195,70 Q293,120 390,60 L390,120 L0,120 Z" />
+
+    <path
+        android:fillColor="#224F46E5"
+        android:pathData="M0,80 Q100,40 200,80 Q300,120 390,80 L390,120 L0,120 Z" />
+</vector>
