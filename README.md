@@ -1,128 +1,250 @@
 # StudyMate — Smart Daily Study & Task Companion
 
-A native Android app built for the Mobile Application Development course.  
-It helps students plan tasks, track study sessions, and stay focused.
+A native Android application developed for the **Mobile Application Development (CS02310)** semester project at The University of Lahore.
+
+StudyMate helps university students organize academic tasks, manage deadlines, focus on studying, and track their study progress through a single mobile application.
+
+**Plan. Focus. Achieve.**
 
 ---
+
+## Project Information
+
+| Detail | Information |
+|---|---|
+| Project Name | StudyMate |
+| Course | Mobile Application Development |
+| Course Code | CS02310 |
+| Semester | 7th Semester |
+| Section | 7T |
+| Instructor | Arslan |
+| University | The University of Lahore |
+| Platform | Native Android |
+| Language | Java |
 
 ## Team Members
 
 | Name | SAP ID |
 |---|---|
-| Name 1 | SAP ID 1 |
-| Name 2 | SAP ID 2 |
+| Taimour Iftikhar | 70144847 |
+| Atinan Sohail | 70149161 |
+
+## GitHub Repository
+
+[https://github.com/Taimour2/StudyMate](https://github.com/Taimour2/StudyMate)
 
 ---
 
 ## Features
 
-- **Splash screen** with animated logo
-- **Email / Password authentication** (Firebase Auth)
-- **Task management** — create, edit, delete, filter, search (Firestore)
-- **Focus timer** — countdown with pause/resume, 1-min test mode (CountDownTimer)
-- **Study log history** — sessions saved to Realtime Database, per-subject summary
-- **Home dashboard** — greeting, study progress, stats, quote, next-up tasks
-- **Profile & settings** — edit name, daily goal, focus length, dark mode toggle
-- **Dark mode** — full DayNight theme support
-
----
+- **Splash Screen:** Animated logo and automatic authentication-state checking.
+- **Firebase Authentication:** Email/password registration, login and logout.
+- **Task Management:** Create, view, edit, delete and complete academic tasks.
+- **Task Search & Filters:** Search tasks and filter by All, Pending and Done.
+- **Focus Timer:** Countdown timer with Start, Pause, Reset and 1-minute test mode.
+- **Study History:** Track completed study sessions and view weekly subject summaries.
+- **Home Dashboard:** Greeting, daily study progress, pending tasks, due-today statistics and motivational quotes.
+- **Profile & Settings:** Manage profile, daily study goal, focus duration and preferences.
+- **Dark Mode:** DayNight theme support throughout the application.
 
 ## Tools & Technologies
 
-| Tool | Purpose |
+| Technology | Purpose |
 |---|---|
-| Android Studio | IDE |
+| Android Studio | Development environment |
 | Java | Programming language |
-| Firebase Authentication | Login / Sign-up |
-| Cloud Firestore | Tasks + user profile storage |
-| Firebase Realtime Database | Study session logs |
-| Glide | Online banner image loading |
-| Material Components | UI components & theming |
-| GitHub | Version control |
+| XML | Android UI layouts |
+| Firebase Authentication | User registration and login |
+| Cloud Firestore | Task and user profile storage |
+| Firebase Realtime Database | Study session history |
+| SharedPreferences | Local settings and session preferences |
+| RecyclerView | Displaying task and study history lists |
+| CardView | UI cards |
+| Glide | Online image loading |
+| Material Components | UI components and theming |
+| Git & GitHub | Version control and project hosting |
 
 ---
 
-## Lab Mapping
+## Lab Coverage (Lab 1–12)
 
-| Lab | Topic | Where used in this project |
+This project integrates the concepts and practical implementations covered in the Mobile Application Development laboratory sessions.
+
+| Lab | Topic | Implementation in StudyMate |
 |---|---|---|
-| Lab 1–2 | OOP, ArrayList, HashMap, try-catch | `Task.java`, `StudyLog.java`, `UserProfile.java` (models with constructors/getters/setters); `StudyLogActivity.java` uses `HashMap<String,Integer>` for per-subject summary; every Firebase call wrapped in try-catch |
-| Lab 3 | XML layouts, `findViewById`, Toast | All XML layouts (`activity_login.xml`, `fragment_tasks.xml`, etc.); every activity uses `findViewById`; Toast shown after every create/update/delete/login/logout |
-| Lab 4 | ImageView, Glide, Intents, lifecycle | `HomeFragment.java` loads banner via `Glide.with().load(url).into(ivBanner)`; `ic_error_placeholder.xml` as placeholder; `onStart`/`onStop` attach/remove listeners; `Intent` used throughout |
-| Lab 5 | Splash animation, launcher icon, SignUp/SignIn, putExtra/getStringExtra | `SplashActivity.java` runs `R.anim.fade_scale_in`; adaptive icon in `mipmap-anydpi/`; `SignUpActivity.java` + `LoginActivity.java`; `intent.putExtra("userName", name)` → `getIntent().getStringExtra("userName")` in `MainActivity` |
-| Lab 6 | BottomNavigationView, Fragments | `activity_main.xml` has `BottomNavigationView`; `MainActivity.java` swaps `HomeFragment`, `TasksFragment`, `FocusFragment`, `ProfileFragment` via `FragmentManager.beginTransaction().replace()` |
-| Lab 7 | RecyclerView, CardView, ScrollView | `TaskAdapter.java` + `StudyLogAdapter.java` with ViewHolder pattern; `item_task.xml` and `item_study_log.xml` are CardView layouts; all detail/form screens wrapped in `ScrollView` |
-| Lab 8 | Intent data passing, SharedPreferences | `TaskDetailActivity` receives `task` via `intent.putExtra("task", task)` (Serializable); `PrefsManager.java` wraps SharedPreferences for session, dark mode, daily goal, focus minutes |
-| Lab 9 | Firebase Realtime Database | `FocusFragment.java` saves sessions to `studyLogs/{uid}/{pushId}` via `dbRef.push().setValue()`; `StudyLogActivity.java` reads with `addValueEventListener`; `HomeFragment.java` reads today's minutes |
-| Lab 10 | Firestore + `addSnapshotListener` | `TasksFragment.java` attaches `addSnapshotListener` on `users/{uid}/tasks` ordered by `dueMillis`; listener removed in `onStop`; real-time list updates on add/edit/delete |
-| Lab 11 | Firebase Auth, auth check, logout, profile in Firestore | `LoginActivity.java` calls `signInWithEmailAndPassword`; `SplashActivity.java` checks `FirebaseAuth.getCurrentUser()`; `ProfileFragment.java` calls `FirebaseAuth.signOut()` + clears prefs; user profile stored in `users/{uid}` |
-| Lab 12 | Firestore CRUD, AlertDialog before delete, search/sort/filter | `AddEditTaskActivity.java` does `collection.add()` (create) and `document.update()` (edit); `TaskDetailActivity.java` does `document.delete()` after `AlertDialog` confirmation; `TasksFragment.java` filters by chip (All/Pending/Done) and searches by title/subject client-side |
+| Lab 1–2 | Java OOP, ArrayList, HashMap, Exception Handling | Model classes (`Task.java`, `StudyLog.java`, `UserProfile.java`), constructors, getters, setters, HashMap for subject summaries and exception handling. |
+| Lab 3 | XML Layouts, findViewById, Toast | XML layouts, UI components, event listeners, input validation and Toast messages. |
+| Lab 4 | ImageView, Glide, Intents, Activity Lifecycle | Online banner loading using Glide, image placeholders, Intent navigation and lifecycle callbacks. |
+| Lab 5 | Splash Screen, App Icon, SignUp & SignIn | Animated splash screen, custom launcher icon, authentication screens and Intent data passing using putExtra() and getStringExtra(). |
+| Lab 6 | Bottom Navigation & Fragments | BottomNavigationView and FragmentManager managing Home, Tasks, Focus and Profile fragments. |
+| Lab 7 | RecyclerView, CardView, ScrollView | TaskAdapter, StudyLogAdapter, ViewHolder pattern, CardView items and ScrollView layouts. |
+| Lab 8 | Intent Data Passing & SharedPreferences | Passing task objects through Intents and storing login session, dark mode, daily goals and focus duration locally. |
+| Lab 9 | Firebase Realtime Database | Saving completed focus sessions under studyLogs/{uid}/{pushId} and retrieving study history. |
+| Lab 10 | Firebase Firestore Integration | Firestore data management and real-time task updates using addSnapshotListener(). |
+| Lab 11 | Firebase Authentication | Email/password registration, login, authentication-state checking, logout and user profile storage. |
+| Lab 12 | Firestore CRUD Operations | Creating, reading, updating and deleting tasks, delete confirmation dialogs, searching and filtering. |
 
 ---
 
-## Firestore Data Structure
+## Database Design
 
-```
+### 1. Cloud Firestore
+
+Firestore stores user profiles and academic tasks.
+
+```text
 users/
   {uid}/
-    name: "Ali Khan"
-    email: "ali@example.com"
-    createdAt: 1700000000000
+    name: "User Name"
+    email: "user@example.com"
+    createdAt: timestamp
+
     tasks/
       {taskId}/
         id: "abc123"
-        title: "Review Calculus notes"
-        description: ""
-        subject: "Maths"
-        dueDate: "2024-12-20"
-        dueMillis: 1734652800000
+        title: "Review Calculus Notes"
+        description: "Prepare lecture notes"
+        subject: "Mathematics"
+        dueDate: "2026-12-20"
+        dueMillis: timestamp
         priority: "High"
         completed: false
-        createdAt: 1700000000000
+        createdAt: timestamp
 ```
 
-## Realtime Database Structure
+### 2. Firebase Realtime Database
 
-```
+Realtime Database stores completed study sessions.
+
+```text
 studyLogs/
   {uid}/
     {pushId}/
-      id: "-NxABC123"
+      id: "session_id"
       subject: "Physics"
       minutes: 25
-      timestamp: 1734652800000
+      timestamp: timestamp
 ```
 
----
+### 3. SharedPreferences
 
-## Steps to Run
+SharedPreferences stores local application preferences, including:
 
-1. Clone the repository
-   ```
-   git clone https://github.com/your-username/StudyMate.git
-   ```
-2. Open in **Android Studio**
-3. Add your own `google-services.json` to the `app/` folder
-   - Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com)
-   - Enable **Email/Password** Authentication
-   - Create a **Firestore** database (test mode)
-   - Create a **Realtime Database** (test mode)
-   - Download `google-services.json` and place in `app/`
-4. `File → Sync Project with Gradle Files`
-5. Run on emulator or device (minSdk 26)
+- Login session preferences.
+- Dark mode setting.
+- Daily study goal.
+- Focus session duration.
 
 ---
 
-## Screenshots
+## Application Architecture
 
-| Splash | Login | Sign Up |
-|---|---|---|
-| _screenshot_ | _screenshot_ | _screenshot_ |
+StudyMate follows a structured Android application architecture consisting of:
 
-| Home | Tasks | Focus |
-|---|---|---|
-| _screenshot_ | _screenshot_ | _screenshot_ |
+- **Activities:** SplashActivity, LoginActivity, SignUpActivity, MainActivity, AddEditTaskActivity, TaskDetailActivity and StudyLogActivity.
+- **Fragments:** HomeFragment, TasksFragment, FocusFragment and ProfileFragment.
+- **Adapters:** TaskAdapter and StudyLogAdapter.
+- **Models:** Task, StudyLog and UserProfile.
+- **Backend:** Firebase Authentication, Cloud Firestore and Firebase Realtime Database.
+- **Local Storage:** SharedPreferences through PrefsManager.
 
-| Task Detail | Add Task | Profile |
+The MainActivity manages the primary navigation between the four application fragments using BottomNavigationView and FragmentManager.
+
+---
+
+## How to Run the Project
+
+### Prerequisites
+
+- Android Studio
+- Android SDK
+- Java development environment
+- Firebase account
+- Android emulator or physical Android device (Android 8.0 or above)
+
+### Installation Steps
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Taimour2/StudyMate.git
+```
+
+**2. Open the project**
+
+Open the cloned project folder in Android Studio.
+
+**3. Configure Firebase**
+
+- Create a Firebase project at https://console.firebase.google.com/
+- Register your Android application using its actual application ID.
+- Enable Email/Password Authentication.
+- Create a Cloud Firestore database.
+- Create a Firebase Realtime Database.
+- Download your `google-services.json` configuration file.
+- Place it inside the `app/` directory.
+
+**4. Synchronize Gradle**
+
+In Android Studio, select:
+
+`File → Sync Project with Gradle Files`
+
+**5. Run the application**
+
+Connect an Android device or start an emulator and click the Run button.
+
+**Minimum SDK:** 26 (Android 8.0).
+
+**Note:** Firebase database security rules must be configured appropriately before production use. Do not commit private credentials or sensitive configuration files to a public repository.
+
+---
+
+## Application Screenshots
+
+Add actual screenshots captured from the running application to a folder named `screenshots/` in the repository.
+
+| Splash Screen | Login Screen | Sign Up Screen |
 |---|---|---|
-| _screenshot_ | _screenshot_ | _screenshot_ |
+| ![Splash](screenshots/splash.png) | ![Login](screenshots/login.png) | ![Sign Up](screenshots/signup.png) |
+
+| Home Dashboard | Tasks Screen | Focus Timer |
+|---|---|---|
+| ![Home](screenshots/home.png) | ![Tasks](screenshots/tasks.png) | ![Focus](screenshots/focus.png) |
+
+| Task Details | Add/Edit Task | Profile & Settings |
+|---|---|---|
+| ![Task Details](screenshots/task_details.png) | ![Add Task](screenshots/add_edit_task.png) | ![Profile](screenshots/profile.png) |
+
+---
+
+## Future Improvements
+
+Potential improvements for future versions include:
+
+- Study reminders and push notifications.
+- Calendar integration.
+- Group study and collaboration.
+- Offline data synchronization.
+- Additional study analytics and progress reports.
+
+---
+
+## Academic Project
+
+**Course:** Mobile Application Development (CS02310)  
+**Semester:** Fall 2026  
+**Section:** 7T  
+**Instructor:** Arslan  
+**Department:** Software Engineering  
+**Faculty:** Information Technology  
+**University:** The University of Lahore
+
+**Developed by:**
+
+- Taimour Iftikhar — 70144847
+- Atinan Sohail — 70149161
+
+**GitHub:** https://github.com/Taimour2/StudyMate
+
+**StudyMate — Plan. Focus. Achieve.**
