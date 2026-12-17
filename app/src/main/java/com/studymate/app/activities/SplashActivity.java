@@ -1,4 +1,4 @@
-package com.studymate.app.activities;
+﻿package com.studymate.app.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -12,54 +12,48 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 import com.studymate.app.R;
 import com.studymate.app.utils.PrefsManager;
 
-// First screen: shows logo with animation, then routes to Login or Main
+// First screen: animated logo, then routes to Login or Main
 public class SplashActivity extends AppCompatActivity {
 
     private static final int SPLASH_DELAY_MS = 2200;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        // Apply saved dark-mode preference before layout inflation
+        // Apply dark mode before layout inflation
         PrefsManager prefs = new PrefsManager(this);
-        if (prefs.isDarkMode()) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-        }
+        AppCompatDelegate.setDefaultNightMode(
+                prefs.isDarkMode()
+                        ? AppCompatDelegate.MODE_NIGHT_YES
+                        : AppCompatDelegate.MODE_NIGHT_NO);
 
+        super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
-        // Run logo + text animations
+        // Animate logo
         View content = findViewById(R.id.layoutSplashContent);
-        Animation anim = AnimationUtils.loadAnimation(this, R.anim.fade_scale_in);
-        content.startAnimation(anim);
+        if (content != null) {
+            Animation anim = AnimationUtils.loadAnimation(this, R.anim.fade_scale_in);
+            content.startAnimation(anim);
+        }
 
-        // After delay, decide which screen to open
+        // Navigate after delay
         new Handler(Looper.getMainLooper()).postDelayed(this::navigate, SPLASH_DELAY_MS);
     }
 
-    // Check Firebase auth state and route accordingly
+    // Check auth state and route to correct screen
     private void navigate() {
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        PrefsManager prefs = new PrefsManager(this);
         Intent intent;
-
-        if (currentUser != null) {
-            // Already logged in – go straight to main screen
-            PrefsManager prefs = new PrefsManager(this);
+        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
             intent = new Intent(this, MainActivity.class);
             intent.putExtra("userName", prefs.getUserName());
         } else {
-            // Not logged in – show login
             intent = new Intent(this, LoginActivity.class);
         }
-
         startActivity(intent);
-        finish(); // remove splash from back stack
+        finish();
     }
 }

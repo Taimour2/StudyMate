@@ -1,13 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Study history screen: toolbar + summary header + RecyclerView of sessions -->
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:fitsSystemWindows="true"
     android:background="@color/colorBackground">
 
-    <!-- Toolbar with back arrow -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -16,9 +15,9 @@
         android:elevation="4dp"
         app:title="@string/title_study_log"
         app:navigationIcon="@drawable/ic_back"
-        app:navigationContentDescription="@string/cd_back" />
+        app:navigationContentDescription="@string/cd_back"
+        app:titleTextColor="@color/colorTextPrimary" />
 
-    <!-- Summary card: total minutes + per-subject breakdown -->
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -45,13 +44,13 @@
                 android:id="@+id/tvTotalMinutes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="0 min"
                 android:textColor="@color/white"
                 android:textSize="32sp"
                 android:textStyle="bold"
                 android:layout_marginTop="2dp"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="8dp" />
 
-            <!-- Per-subject summary (built programmatically) -->
             <LinearLayout
                 android:id="@+id/layoutSubjectSummary"
                 android:layout_width="match_parent"
@@ -60,18 +59,6 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Session list -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvStudyLogs"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="16dp"
-        android:clipToPadding="false" />
-
-    <!-- Empty state -->
     <TextView
         android:id="@+id/tvEmptyLogs"
         android:layout_width="match_parent"
@@ -82,5 +69,15 @@
         android:gravity="center"
         android:padding="32dp"
         android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvStudyLogs"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        android:clipToPadding="false" />
 
 </LinearLayout>

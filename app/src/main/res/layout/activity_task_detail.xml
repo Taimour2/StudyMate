@@ -1,13 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Task Detail screen: toolbar + scrollable detail + action buttons -->
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:fitsSystemWindows="true"
     android:background="@color/colorBackground">
 
-    <!-- Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -16,7 +15,8 @@
         android:elevation="4dp"
         app:title="@string/title_task_detail"
         app:navigationIcon="@drawable/ic_back"
-        app:navigationContentDescription="@string/cd_back" />
+        app:navigationContentDescription="@string/cd_back"
+        app:titleTextColor="@color/colorTextPrimary" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -27,20 +27,18 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/screen_padding"
+            android:padding="16dp"
             android:paddingBottom="24dp">
 
-            <!-- Title -->
             <TextView
                 android:id="@+id/tvDetailTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/colorTextPrimary"
-                android:textSize="24sp"
+                android:textSize="22sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="8dp" />
 
-            <!-- Subject + Priority row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -62,7 +60,6 @@
                     android:paddingBottom="4dp"
                     android:layout_marginEnd="10dp" />
 
-                <!-- Priority dot + label pill -->
                 <LinearLayout
                     android:id="@+id/layoutDetailPriority"
                     android:layout_width="wrap_content"
@@ -90,12 +87,11 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Detail card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardCornerRadius="@dimen/card_radius"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/colorSurface">
 
@@ -105,7 +101,6 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Due date row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -113,38 +108,20 @@
                         android:gravity="center_vertical"
                         android:layout_marginBottom="12dp">
 
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ic_calendar"
-                            android:layout_marginEnd="8dp"
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@drawable/ic_calendar" android:layout_marginEnd="10dp"
                             android:contentDescription="@null" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/label_due_date"
-                            android:textColor="@color/colorTextSecondary"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/tvDetailDueDate"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorTextPrimary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="@string/label_due_date"
+                            android:textColor="@color/colorTextSecondary" android:textSize="13sp" />
+                        <TextView android:id="@+id/tvDetailDueDate" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:textColor="@color/colorTextPrimary"
+                            android:textSize="13sp" android:textStyle="bold" />
                     </LinearLayout>
 
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/colorChipBg"
-                        android:layout_marginBottom="12dp" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/colorChipBg" android:layout_marginBottom="12dp"/>
 
-                    <!-- Status row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -152,114 +129,65 @@
                         android:gravity="center_vertical"
                         android:layout_marginBottom="12dp">
 
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ic_check"
-                            android:layout_marginEnd="8dp"
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@drawable/ic_check" android:layout_marginEnd="10dp"
                             android:contentDescription="@null" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/label_status"
-                            android:textColor="@color/colorTextSecondary"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/tvDetailStatus"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="@string/label_status"
+                            android:textColor="@color/colorTextSecondary" android:textSize="13sp" />
+                        <TextView android:id="@+id/tvDetailStatus" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold" />
                     </LinearLayout>
 
-                    <!-- Divider -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/colorChipBg"
-                        android:layout_marginBottom="12dp" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/colorChipBg" android:layout_marginBottom="12dp"/>
 
-                    <!-- Created row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ic_history"
-                            android:layout_marginEnd="8dp"
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@drawable/ic_history" android:layout_marginEnd="10dp"
                             android:contentDescription="@null" />
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/label_created"
-                            android:textColor="@color/colorTextSecondary"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/tvDetailCreated"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorTextPrimary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="@string/label_created"
+                            android:textColor="@color/colorTextSecondary" android:textSize="13sp" />
+                        <TextView android:id="@+id/tvDetailCreated" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:textColor="@color/colorTextPrimary"
+                            android:textSize="13sp" android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Description card (hidden if empty) -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 android:visibility="gone"
-                app:cardCornerRadius="@dimen/card_radius"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/colorSurface">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/label_description"
-                        android:textColor="@color/colorTextSecondary"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.05"
-                        android:layout_marginBottom="6dp" />
-
-                    <TextView
-                        android:id="@+id/tvDetailDescription"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorTextPrimary"
-                        android:textSize="14sp"
-                        android:lineSpacingExtra="4dp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/label_description" android:textColor="@color/colorTextSecondary"
+                        android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
+                    <TextView android:id="@+id/tvDetailDescription" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textColor="@color/colorTextPrimary"
+                        android:textSize="14sp" android:lineSpacingExtra="4dp" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Action buttons -->
             <Button
                 android:id="@+id/btnToggleStatus"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="48dp"
                 android:textColor="@color/white"
                 android:backgroundTint="@color/colorSecondary"
-                app:cornerRadius="@dimen/button_radius"
+                app:cornerRadius="12dp"
                 android:layout_marginBottom="10dp" />
 
             <LinearLayout
@@ -270,28 +198,23 @@
                 <Button
                     android:id="@+id/btnEdit"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/button_height"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:text="@string/btn_edit"
                     android:textColor="@color/colorPrimary"
                     android:backgroundTint="@color/colorChipBg"
-                    app:cornerRadius="@dimen/button_radius"
-                    android:drawableStart="@drawable/ic_edit"
-                    android:drawablePadding="6dp"
+                    app:cornerRadius="12dp"
                     android:layout_marginEnd="8dp" />
 
                 <Button
                     android:id="@+id/btnDelete"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/button_height"
+                    android:layout_height="48dp"
                     android:layout_weight="1"
                     android:text="@string/btn_delete"
                     android:textColor="@color/colorError"
                     android:backgroundTint="@color/colorPriorityHighBg"
-                    app:cornerRadius="@dimen/button_radius"
-                    android:drawableStart="@drawable/ic_delete"
-                    android:drawablePadding="6dp" />
-                    android:drawablePadding="6dp" />
+                    app:cornerRadius="12dp" />
             </LinearLayout>
 
         </LinearLayout>

@@ -1,9 +1,11 @@
 package com.studymate.app.activities;
 
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,7 +26,7 @@ public class TaskDetailActivity extends AppCompatActivity {
     private TextView tvDetailDueDate, tvDetailStatus, tvDetailCreated, tvDetailDescription;
     private Button   btnToggleStatus, btnEdit, btnDelete;
     private View     cardDescription, viewPriorityDot;
-    private android.widget.LinearLayout layoutDetailPriority;
+    private LinearLayout layoutDetailPriority;
 
     private FirebaseFirestore db;
     private String uid;
@@ -151,6 +153,8 @@ public class TaskDetailActivity extends AppCompatActivity {
         // Refresh status views in case task was edited
         if (task != null) updateStatusViews();
     }
+
+    private void showDeleteDialog() {
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.dialog_delete_title))
                 .setMessage(getString(R.string.dialog_delete_message))
@@ -178,7 +182,7 @@ public class TaskDetailActivity extends AppCompatActivity {
 
     // Set priority badge — dot colour + text colour + pill background
     private void setPriorityBadge(TextView tv, View dot,
-                                   android.widget.LinearLayout pill, String priority) {
+                                   LinearLayout pill, String priority) {
         if (priority == null) priority = "Low";
         int textColor, bgColor;
         String label;
@@ -201,13 +205,13 @@ public class TaskDetailActivity extends AppCompatActivity {
         tv.setText(label);
         tv.setTextColor(textColor);
 
-        android.graphics.drawable.GradientDrawable dotBg = new android.graphics.drawable.GradientDrawable();
-        dotBg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        GradientDrawable dotBg = new GradientDrawable();
+        dotBg.setShape(GradientDrawable.OVAL);
         dotBg.setColor(textColor);
         dot.setBackground(dotBg);
 
-        android.graphics.drawable.GradientDrawable pillBg = new android.graphics.drawable.GradientDrawable();
-        pillBg.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+        GradientDrawable pillBg = new GradientDrawable();
+        pillBg.setShape(GradientDrawable.RECTANGLE);
         pillBg.setCornerRadius(40f);
         pillBg.setColor(bgColor);
         pill.setBackground(pillBg);

@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Tasks fragment: search + filter chips + RecyclerView + FAB -->
+﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -11,9 +10,10 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="@dimen/screen_padding">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="16dp">
 
-        <!-- Title -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -47,7 +47,7 @@
                 android:background="@null" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Filter chip group -->
+        <!-- Filter chips -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -59,61 +59,40 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/chipAll"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:text="@string/chip_all"
-                    android:textColor="@color/white"
+                <TextView android:id="@+id/chipAll"
+                    android:layout_width="wrap_content" android:layout_height="36dp"
+                    android:text="@string/chip_all" android:textColor="@color/white"
                     android:background="@drawable/bg_chip_selected"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:gravity="center"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
+                    android:paddingStart="16dp" android:paddingEnd="16dp"
+                    android:gravity="center" android:textSize="14sp"
+                    android:textStyle="bold" android:layout_marginEnd="8dp" />
+
+                <TextView android:id="@+id/chipPending"
+                    android:layout_width="wrap_content" android:layout_height="36dp"
+                    android:text="@string/chip_pending" android:textColor="@color/colorTextPrimary"
+                    android:background="@drawable/bg_chip_unselected"
+                    android:paddingStart="16dp" android:paddingEnd="16dp"
+                    android:gravity="center" android:textSize="14sp"
                     android:layout_marginEnd="8dp" />
 
-                <TextView
-                    android:id="@+id/chipPending"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:text="@string/chip_pending"
-                    android:textColor="@color/colorTextPrimary"
+                <TextView android:id="@+id/chipDone"
+                    android:layout_width="wrap_content" android:layout_height="36dp"
+                    android:text="@string/chip_done" android:textColor="@color/colorTextPrimary"
                     android:background="@drawable/bg_chip_unselected"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:gravity="center"
-                    android:textSize="14sp"
+                    android:paddingStart="16dp" android:paddingEnd="16dp"
+                    android:gravity="center" android:textSize="14sp"
                     android:layout_marginEnd="8dp" />
 
-                <TextView
-                    android:id="@+id/chipDone"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:text="@string/chip_done"
-                    android:textColor="@color/colorTextPrimary"
+                <TextView android:id="@+id/chipSort"
+                    android:layout_width="wrap_content" android:layout_height="36dp"
+                    android:text="@string/chip_sort" android:textColor="@color/colorTextPrimary"
                     android:background="@drawable/bg_chip_unselected"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:gravity="center"
-                    android:textSize="14sp"
-                    android:layout_marginEnd="8dp" />
-
-                <TextView
-                    android:id="@+id/chipSort"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:text="@string/chip_sort"
-                    android:textColor="@color/colorTextPrimary"
-                    android:background="@drawable/bg_chip_unselected"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:gravity="center"
-                    android:textSize="14sp" />
+                    android:paddingStart="16dp" android:paddingEnd="16dp"
+                    android:gravity="center" android:textSize="14sp" />
             </LinearLayout>
         </HorizontalScrollView>
 
-        <!-- Task count label -->
+        <!-- Task count -->
         <TextView
             android:id="@+id/tvTaskCount"
             android:layout_width="wrap_content"
@@ -125,7 +104,7 @@
             android:layout_marginBottom="8dp"
             android:visibility="gone" />
 
-        <!-- RecyclerView -->
+        <!-- Task list -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvTasks"
             android:layout_width="match_parent"
@@ -134,7 +113,7 @@
             android:clipToPadding="false"
             android:paddingBottom="80dp" />
 
-        <!-- Empty state (shown when no tasks) -->
+        <!-- Empty state -->
         <LinearLayout
             android:id="@+id/layoutEmptyState"
             android:layout_width="match_parent"
@@ -173,28 +152,29 @@
             <Button
                 android:id="@+id/btnAddEmpty"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/button_height"
+                android:layout_height="48dp"
                 android:text="@string/btn_add_task"
                 android:textColor="@color/white"
                 android:backgroundTint="@color/colorPrimary"
-                app:cornerRadius="@dimen/button_radius"
+                app:cornerRadius="12dp"
                 android:paddingStart="24dp"
                 android:paddingEnd="24dp" />
         </LinearLayout>
 
     </LinearLayout>
 
-    <!-- Floating Action Button -->
+    <!-- FAB: rounded square matching design -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="@dimen/fab_margin"
+        android:layout_margin="16dp"
         android:layout_marginBottom="80dp"
         android:src="@drawable/ic_add"
         android:contentDescription="@string/btn_add_task"
         app:backgroundTint="@color/colorPrimary"
-        app:fabSize="normal" />
+        app:fabSize="normal"
+        app:shapeAppearanceOverlay="@style/ShapeMedium" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

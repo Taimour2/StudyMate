@@ -1,13 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Add / Edit Task screen: toolbar + scrollable form -->
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:fitsSystemWindows="true"
     android:background="@color/colorBackground">
 
-    <!-- Toolbar with back arrow -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -15,18 +14,17 @@
         android:background="@color/colorSurface"
         android:elevation="4dp"
         app:navigationIcon="@drawable/ic_back"
-        app:navigationContentDescription="@string/cd_back" />
+        app:navigationContentDescription="@string/cd_back"
+        app:titleTextColor="@color/colorTextPrimary" />
 
-    <!-- Progress bar shown during Firebase save -->
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progressSave"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        android:indeterminate="true"
+        app:indeterminate="true"
         app:trackCornerRadius="0dp" />
 
-    <!-- Scrollable form -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -37,182 +35,94 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/screen_padding"
+            android:padding="16dp"
             android:paddingBottom="32dp">
 
-            <!-- Task Title -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Task Title *"
-                android:textColor="@color/colorTextPrimary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="6dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Task Title *" android:textColor="@color/colorTextPrimary"
+                android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilTitle"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-
+                app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/hint_task_title"
-                    android:inputType="textCapSentences"
-                    android:imeOptions="actionNext" />
+                    android:id="@+id/etTitle" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:hint="@string/hint_task_title"
+                    android:inputType="textCapSentences" android:imeOptions="actionNext" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Description -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Description"
-                android:textColor="@color/colorTextPrimary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="6dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Description" android:textColor="@color/colorTextPrimary"
+                android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDescription"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-
+                app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etDescription"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/hint_task_description"
-                    android:inputType="textMultiLine|textCapSentences"
-                    android:minLines="3"
+                    android:id="@+id/etDescription" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:hint="@string/hint_task_description"
+                    android:inputType="textMultiLine|textCapSentences" android:minLines="3"
                     android:gravity="top" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Subject dropdown -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/label_subject"
-                android:textColor="@color/colorTextPrimary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="6dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/label_subject" android:textColor="@color/colorTextPrimary"
+                android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
 
-            <Spinner
-                android:id="@+id/spinnerSubject"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:background="@drawable/bg_input_field"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:layout_marginBottom="16dp" />
+            <Spinner android:id="@+id/spinnerSubject" android:layout_width="match_parent"
+                android:layout_height="52dp" android:background="@drawable/bg_input_field"
+                android:paddingStart="12dp" android:paddingEnd="12dp" android:layout_marginBottom="16dp" />
 
-            <!-- Due Date picker row -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/label_due_date"
-                android:textColor="@color/colorTextPrimary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="6dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/label_due_date" android:textColor="@color/colorTextPrimary"
+                android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:orientation="horizontal"
-                android:background="@drawable/bg_input_field"
-                android:gravity="center_vertical"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
+            <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
+                android:orientation="horizontal" android:background="@drawable/bg_input_field"
+                android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp"
                 android:layout_marginBottom="16dp">
-
-                <TextView
-                    android:id="@+id/tvDueDate"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/hint_pick_date"
-                    android:textColor="@color/colorTextSecondary"
+                <TextView android:id="@+id/tvDueDate" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="@string/hint_pick_date" android:textColor="@color/colorTextSecondary"
                     android:textSize="14sp" />
-
-                <ImageView
-                    android:id="@+id/ivPickDate"
-                    android:layout_width="@dimen/touch_target"
-                    android:layout_height="@dimen/touch_target"
-                    android:src="@drawable/ic_calendar"
-                    android:padding="12dp"
-                    android:contentDescription="@string/label_due_date" />
+                <ImageView android:id="@+id/ivPickDate" android:layout_width="48dp"
+                    android:layout_height="48dp" android:src="@drawable/ic_calendar"
+                    android:padding="12dp" android:contentDescription="@string/label_due_date" />
             </LinearLayout>
 
-            <!-- Priority radio group -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/label_priority"
-                android:textColor="@color/colorTextPrimary"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/label_priority" android:textColor="@color/colorTextPrimary"
+                android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
 
-            <RadioGroup
-                android:id="@+id/rgPriority"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
+            <RadioGroup android:id="@+id/rgPriority" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="horizontal"
                 android:layout_marginBottom="24dp">
-
-                <RadioButton
-                    android:id="@+id/rbHigh"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/priority_high"
-                    android:buttonTint="@color/colorPriorityHigh"
+                <RadioButton android:id="@+id/rbHigh" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="@string/priority_high" android:buttonTint="@color/colorPriorityHigh"
                     android:textColor="@color/colorPriorityHigh" />
-
-                <RadioButton
-                    android:id="@+id/rbMedium"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/priority_medium"
-                    android:buttonTint="@color/colorPriorityMedium"
+                <RadioButton android:id="@+id/rbMedium" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="@string/priority_medium" android:buttonTint="@color/colorPriorityMedium"
                     android:textColor="@color/colorPriorityMedium" />
-
-                <RadioButton
-                    android:id="@+id/rbLow"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/priority_low"
-                    android:buttonTint="@color/colorPriorityLow"
-                    android:textColor="@color/colorPriorityLow"
-                    android:checked="true" />
+                <RadioButton android:id="@+id/rbLow" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="@string/priority_low" android:buttonTint="@color/colorPriorityLow"
+                    android:textColor="@color/colorPriorityLow" android:checked="true" />
             </RadioGroup>
 
-            <!-- Save button -->
-            <Button
-                android:id="@+id/btnSave"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/button_height"
-                android:text="@string/btn_save"
-                android:textColor="@color/white"
-                android:backgroundTint="@color/colorPrimary"
-                app:cornerRadius="@dimen/button_radius" />
+            <Button android:id="@+id/btnSave" android:layout_width="match_parent"
+                android:layout_height="48dp" android:text="@string/btn_save"
+                android:textColor="@color/white" android:backgroundTint="@color/colorPrimary"
+                app:cornerRadius="12dp" />
 
         </LinearLayout>
     </ScrollView>
