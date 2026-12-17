@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home fragment: scrollable dashboard -->
+<!-- Home fragment: scrollable dashboard — matches Figma design -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/scrollHome"
@@ -11,10 +11,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/screen_padding"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingTop="16dp"
         android:paddingBottom="24dp">
 
-        <!-- ===== HEADER ROW: date + greeting + avatar ===== -->
+        <!-- ===== HEADER: date + greeting + avatar ===== -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -27,7 +29,6 @@
                 android:orientation="vertical"
                 android:layout_centerVertical="true">
 
-                <!-- Date label e.g. "WEDNESDAY, DEC 16" -->
                 <TextView
                     android:id="@+id/tvDate"
                     android:layout_width="wrap_content"
@@ -37,40 +38,37 @@
                     android:textStyle="bold"
                     android:letterSpacing="0.1" />
 
-                <!-- Greeting e.g. "Good morning, Ali" -->
                 <TextView
                     android:id="@+id/tvGreeting"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/colorTextPrimary"
-                    android:textSize="24sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Avatar circle button -->
             <ImageView
                 android:id="@+id/ivAvatar"
-                android:layout_width="@dimen/avatar_size"
-                android:layout_height="@dimen/avatar_size"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:background="@drawable/bg_avatar"
                 android:src="@drawable/ic_profile"
-                android:padding="12dp"
+                android:padding="11dp"
                 android:contentDescription="@string/cd_avatar" />
         </RelativeLayout>
 
-        <!-- ===== BANNER CARD ===== -->
+        <!-- ===== BANNER CARD — deep indigo, text overlay ===== -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardBanner"
             android:layout_width="match_parent"
             android:layout_height="160dp"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="@dimen/card_radius"
+            app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
             app:cardBackgroundColor="@color/colorPrimaryDark">
 
-            <!-- Banner image (Glide loads a URL here) -->
             <ImageView
                 android:id="@+id/ivBanner"
                 android:layout_width="match_parent"
@@ -78,7 +76,6 @@
                 android:scaleType="centerCrop"
                 android:contentDescription="@string/cd_banner" />
 
-            <!-- Overlay text -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -92,7 +89,8 @@
                     android:text="@string/study_space_label"
                     android:textColor="#99FFFFFF"
                     android:textSize="11sp"
-                    android:letterSpacing="0.1" />
+                    android:letterSpacing="0.1"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -109,8 +107,7 @@
                     android:text="@string/open_focus_timer"
                     android:textColor="#CCFFFFFF"
                     android:textSize="13sp"
-                    android:layout_marginTop="4dp"
-                    android:padding="2dp" />
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
@@ -119,7 +116,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            app:cardCornerRadius="@dimen/card_radius"
+            app:cardCornerRadius="16dp"
             app:cardElevation="2dp"
             app:cardBackgroundColor="@color/colorSurface">
 
@@ -147,10 +144,10 @@
                         android:id="@+id/tvStudyProgress"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:text="0 / 120 min"
                         android:textColor="@color/colorPrimary"
                         android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:text="0 / 120 min" />
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -158,11 +155,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    app:trackColor="#E5E7EB"
-                    app:indicatorColor="@color/colorSecondary"
-                    app:trackCornerRadius="4dp"
                     android:max="100"
-                    android:progress="0" />
+                    android:progress="0"
+                    app:indicatorColor="@color/colorSecondary"
+                    app:trackColor="@color/colorChipBg"
+                    app:trackCornerRadius="4dp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
@@ -179,7 +176,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="6dp"
-                app:cardCornerRadius="@dimen/card_radius"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/colorSurface">
 
@@ -190,19 +187,23 @@
                     android:padding="16dp"
                     android:gravity="center_vertical">
 
-                    <ImageView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:background="@drawable/bg_avatar"
-                        android:src="@drawable/ic_calendar"
-                        android:padding="6dp"
-                        android:contentDescription="@null" />
+                        android:layout_marginEnd="10dp">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_calendar"
+                            android:contentDescription="@null" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginStart="10dp">
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/tvDueToday"
@@ -210,7 +211,7 @@
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="@color/colorTextPrimary"
-                            android:textSize="22sp"
+                            android:textSize="24sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -229,7 +230,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="6dp"
-                app:cardCornerRadius="@dimen/card_radius"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/colorSurface">
 
@@ -240,19 +241,23 @@
                     android:padding="16dp"
                     android:gravity="center_vertical">
 
-                    <ImageView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:background="@drawable/bg_quote_card"
-                        android:src="@drawable/ic_tasks"
-                        android:padding="6dp"
-                        android:contentDescription="@null" />
+                        android:layout_marginEnd="10dp">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_tasks"
+                            android:contentDescription="@null" />
+                    </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginStart="10dp">
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/tvPending"
@@ -260,7 +265,7 @@
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="@color/colorTextPrimary"
-                            android:textSize="22sp"
+                            android:textSize="24sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -279,9 +284,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
-            app:cardCornerRadius="@dimen/card_radius"
+            app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:cardBackgroundColor="#EEF2FF">
+            app:cardBackgroundColor="@color/colorChipBg">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -291,10 +296,10 @@
                 android:gravity="center_vertical">
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:src="@drawable/ic_star"
-                    android:layout_marginEnd="12dp"
+                    android:layout_marginEnd="10dp"
                     android:contentDescription="@null" />
 
                 <TextView
@@ -303,20 +308,19 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:textColor="@color/colorPrimary"
-                    android:textSize="13sp"
-                    android:fontFamily="sans-serif-medium" />
+                    android:textSize="13sp" />
 
                 <ImageView
                     android:id="@+id/ivRefreshQuote"
-                    android:layout_width="@dimen/touch_target"
-                    android:layout_height="@dimen/touch_target"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:src="@drawable/ic_refresh"
-                    android:padding="12dp"
+                    android:padding="8dp"
                     android:contentDescription="@string/cd_refresh_quote" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- ===== NEXT UP SECTION ===== -->
+        <!-- ===== NEXT UP HEADER ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -330,7 +334,7 @@
                 android:layout_weight="1"
                 android:text="@string/next_up"
                 android:textColor="@color/colorTextPrimary"
-                android:textSize="18sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -344,7 +348,7 @@
                 android:padding="4dp" />
         </LinearLayout>
 
-        <!-- Next-up task list (up to 3 items added programmatically) -->
+        <!-- Next-up rows added programmatically -->
         <LinearLayout
             android:id="@+id/layoutNextUp"
             android:layout_width="match_parent"

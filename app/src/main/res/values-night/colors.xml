@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark mode color overrides -->
+<resources>
+    <!-- Surfaces -->
+    <color name="colorBackground">#12121F</color>
+    <color name="colorSurface">#1E1E2E</color>
+    <color name="colorTextPrimary">#F9FAFB</color>
+    <color name="colorTextSecondary">#9CA3AF</color>
+
+    <!-- Chip / card backgrounds adapted for dark -->
+    <color name="colorChipBg">#2D2B4E</color>
+    <color name="colorChipText">#818CF8</color>
+
+    <!-- Priority badge backgrounds (slightly more visible in dark) -->
+    <color name="colorPriorityHighBg">#3D1515</color>
+    <color name="colorPriorityMediumBg">#3D2D00</color>
+    <color name="colorPriorityLowBg">#0D3320</color>
+
+    <!-- Quote card dark -->
+    <color name="colorQuoteCardBg">#1E1B3A</color>
+</resources>

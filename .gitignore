@@ -1,15 +1,20 @@
+# Built outputs
+build/
+app/build/
+.gradle/
+
+# Android Studio files
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.idea/
 local.properties
+
+# Key stores
+*.jks
+*.keystore
+
+# Google Services (keep app/google-services.json out of VCS — add your own)
+# app/google-services.json
+
+# OS junk
+.DS_Store
+Thumbs.db

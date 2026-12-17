@@ -48,7 +48,7 @@
                 app:indicatorSize="220dp"
                 app:trackThickness="10dp"
                 app:indicatorColor="@color/colorPrimary"
-                app:trackColor="#E5E7EB"
+                app:trackColor="@color/colorChipBg"
                 android:max="100"
                 android:progress="100" />
 
@@ -91,7 +91,7 @@
                 android:layout_weight="1"
                 android:text="@string/btn_pause"
                 android:textColor="@color/colorPrimary"
-                android:backgroundTint="#EEF2FF"
+                android:backgroundTint="@color/colorChipBg"
                 app:cornerRadius="@dimen/button_radius"
                 android:layout_marginEnd="8dp"
                 android:enabled="false" />
@@ -103,7 +103,7 @@
                 android:layout_weight="1"
                 android:text="@string/btn_reset"
                 android:textColor="@color/colorTextSecondary"
-                android:backgroundTint="#F3F4F6"
+                android:backgroundTint="@color/colorChipBg"
                 app:cornerRadius="@dimen/button_radius" />
         </LinearLayout>
 
@@ -137,7 +137,7 @@
             android:layout_height="@dimen/button_height"
             android:text="@string/btn_view_history"
             android:textColor="@color/colorPrimary"
-            android:backgroundTint="#EEF2FF"
+            android:backgroundTint="@color/colorChipBg"
             app:cornerRadius="@dimen/button_radius" />
 
     </LinearLayout>

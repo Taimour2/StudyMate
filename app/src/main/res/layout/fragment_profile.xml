@@ -76,7 +76,7 @@
                 android:layout_height="36dp"
                 android:text="@string/label_edit_name"
                 android:textColor="@color/colorPrimary"
-                android:backgroundTint="#EEF2FF"
+                android:backgroundTint="@color/colorChipBg"
                 app:cornerRadius="8dp"
                 android:layout_marginTop="12dp"
                 android:paddingStart="20dp"
@@ -134,7 +134,7 @@
                 <View
                     android:layout_width="1dp"
                     android:layout_height="match_parent"
-                    android:background="#E5E7EB" />
+                    android:background="@color/colorChipBg" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -253,7 +253,7 @@
             android:layout_height="@dimen/button_height"
             android:text="@string/btn_logout"
             android:textColor="@color/colorError"
-            android:backgroundTint="#FEF2F2"
+            android:backgroundTint="@color/colorPriorityHighBg"
             app:cornerRadius="@dimen/button_radius"
             android:drawableStart="@drawable/ic_logout"
             android:drawablePadding="8dp" />

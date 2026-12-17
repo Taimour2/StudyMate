@@ -109,9 +109,7 @@
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
                     android:gravity="center"
-                    android:textSize="14sp"
-                    android:drawableStart="@drawable/ic_tasks"
-                    android:drawablePadding="4dp" />
+                    android:textSize="14sp" />
             </LinearLayout>
         </HorizontalScrollView>
 

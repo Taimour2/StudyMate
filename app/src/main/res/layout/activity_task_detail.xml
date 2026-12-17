@@ -55,22 +55,39 @@
                     android:background="@drawable/bg_subject_chip"
                     android:textColor="@color/colorChipText"
                     android:textSize="12sp"
+                    android:textStyle="bold"
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
                     android:paddingTop="4dp"
                     android:paddingBottom="4dp"
                     android:layout_marginEnd="10dp" />
 
-                <TextView
-                    android:id="@+id/tvDetailPriority"
+                <!-- Priority dot + label pill -->
+                <LinearLayout
+                    android:id="@+id/layoutDetailPriority"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
-                    android:paddingTop="4dp"
-                    android:paddingBottom="4dp" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <View
+                        android:id="@+id/viewDetailPriorityDot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_dot"
+                        android:layout_marginEnd="5dp" />
+
+                    <TextView
+                        android:id="@+id/tvDetailPriority"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Detail card -->
@@ -124,7 +141,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#F3F4F6"
+                        android:background="@color/colorChipBg"
                         android:layout_marginBottom="12dp" />
 
                     <!-- Status row -->
@@ -162,7 +179,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:background="#F3F4F6"
+                        android:background="@color/colorChipBg"
                         android:layout_marginBottom="12dp" />
 
                     <!-- Created row -->
@@ -257,7 +274,7 @@
                     android:layout_weight="1"
                     android:text="@string/btn_edit"
                     android:textColor="@color/colorPrimary"
-                    android:backgroundTint="#EEF2FF"
+                    android:backgroundTint="@color/colorChipBg"
                     app:cornerRadius="@dimen/button_radius"
                     android:drawableStart="@drawable/ic_edit"
                     android:drawablePadding="6dp"
@@ -270,9 +287,10 @@
                     android:layout_weight="1"
                     android:text="@string/btn_delete"
                     android:textColor="@color/colorError"
-                    android:backgroundTint="#FEF2F2"
+                    android:backgroundTint="@color/colorPriorityHighBg"
                     app:cornerRadius="@dimen/button_radius"
                     android:drawableStart="@drawable/ic_delete"
+                    android:drawablePadding="6dp" />
                     android:drawablePadding="6dp" />
             </LinearLayout>
 

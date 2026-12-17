@@ -23,7 +23,8 @@ public class TaskDetailActivity extends AppCompatActivity {
     private TextView tvDetailTitle, tvDetailSubject, tvDetailPriority;
     private TextView tvDetailDueDate, tvDetailStatus, tvDetailCreated, tvDetailDescription;
     private Button   btnToggleStatus, btnEdit, btnDelete;
-    private View     cardDescription;
+    private View     cardDescription, viewPriorityDot;
+    private android.widget.LinearLayout layoutDetailPriority;
 
     private FirebaseFirestore db;
     private String uid;
@@ -47,6 +48,8 @@ public class TaskDetailActivity extends AppCompatActivity {
         tvDetailTitle       = findViewById(R.id.tvDetailTitle);
         tvDetailSubject     = findViewById(R.id.tvDetailSubject);
         tvDetailPriority    = findViewById(R.id.tvDetailPriority);
+        viewPriorityDot     = findViewById(R.id.viewDetailPriorityDot);
+        layoutDetailPriority= findViewById(R.id.layoutDetailPriority);
         tvDetailDueDate     = findViewById(R.id.tvDetailDueDate);
         tvDetailStatus      = findViewById(R.id.tvDetailStatus);
         tvDetailCreated     = findViewById(R.id.tvDetailCreated);
@@ -92,8 +95,8 @@ public class TaskDetailActivity extends AppCompatActivity {
         // Status label and toggle button text
         updateStatusViews();
 
-        // Priority badge
-        setPriorityBadge(tvDetailPriority, task.getPriority());
+        // Priority badge — dot + pill matching design
+        setPriorityBadge(tvDetailPriority, viewPriorityDot, layoutDetailPriority, task.getPriority());
     }
 
     // Update status TextView and toggle button text to match current state
@@ -142,8 +145,12 @@ public class TaskDetailActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    // Show confirmation before deleting
-    private void showDeleteDialog() {
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Refresh status views in case task was edited
+        if (task != null) updateStatusViews();
+    }
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.dialog_delete_title))
                 .setMessage(getString(R.string.dialog_delete_message))
@@ -169,24 +176,40 @@ public class TaskDetailActivity extends AppCompatActivity {
         }
     }
 
-    // Set priority badge text, colour and background
-    private void setPriorityBadge(TextView tv, String priority) {
+    // Set priority badge — dot colour + text colour + pill background
+    private void setPriorityBadge(TextView tv, View dot,
+                                   android.widget.LinearLayout pill, String priority) {
         if (priority == null) priority = "Low";
+        int textColor, bgColor;
+        String label;
         switch (priority) {
             case "High":
-                tv.setText(R.string.priority_high);
-                tv.setTextColor(getResources().getColor(R.color.colorPriorityHigh, null));
-                tv.setBackgroundResource(R.drawable.bg_priority_high);
+                label     = getString(R.string.priority_high);
+                textColor = getColor(R.color.colorPriorityHigh);
+                bgColor   = getColor(R.color.colorPriorityHighBg);
                 break;
             case "Medium":
-                tv.setText(R.string.priority_medium);
-                tv.setTextColor(getResources().getColor(R.color.colorPriorityMedium, null));
-                tv.setBackgroundResource(R.drawable.bg_priority_medium);
+                label     = getString(R.string.priority_medium);
+                textColor = getColor(R.color.colorPriorityMedium);
+                bgColor   = getColor(R.color.colorPriorityMediumBg);
                 break;
             default:
-                tv.setText(R.string.priority_low);
-                tv.setTextColor(getResources().getColor(R.color.colorPriorityLow, null));
-                tv.setBackgroundResource(R.drawable.bg_priority_low);
+                label     = getString(R.string.priority_low);
+                textColor = getColor(R.color.colorPriorityLow);
+                bgColor   = getColor(R.color.colorPriorityLowBg);
         }
+        tv.setText(label);
+        tv.setTextColor(textColor);
+
+        android.graphics.drawable.GradientDrawable dotBg = new android.graphics.drawable.GradientDrawable();
+        dotBg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        dotBg.setColor(textColor);
+        dot.setBackground(dotBg);
+
+        android.graphics.drawable.GradientDrawable pillBg = new android.graphics.drawable.GradientDrawable();
+        pillBg.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+        pillBg.setCornerRadius(40f);
+        pillBg.setColor(bgColor);
+        pill.setBackground(pillBg);
     }
 }

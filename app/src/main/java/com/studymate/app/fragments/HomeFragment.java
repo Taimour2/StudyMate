@@ -125,6 +125,13 @@ public class HomeFragment extends Fragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        // Refresh date/greeting in case day changed
+        if (tvDate != null) tvDate.setText(DateUtils.formatHeader(System.currentTimeMillis()));
+    }
+
+    @Override
     public void onStop() {
         super.onStop();
         if (taskListener != null) taskListener.remove();
@@ -213,20 +220,21 @@ public class HomeFragment extends Fragment {
         }
     }
 
-    // Create a single next-up row view
+    // Create a single next-up row view matching the design dot+pill badge
     private View buildNextUpRow(Task task) {
         View row = getLayoutInflater().inflate(R.layout.item_nextup_task, layoutNextUp, false);
-        TextView tvTitle    = row.findViewById(R.id.tvNextUpTitle);
-        TextView tvSub      = row.findViewById(R.id.tvNextUpSub);
-        TextView tvPriority = row.findViewById(R.id.tvNextUpPriority);
+        TextView    tvTitle         = row.findViewById(R.id.tvNextUpTitle);
+        TextView    tvSub           = row.findViewById(R.id.tvNextUpSub);
+        TextView    tvPriority      = row.findViewById(R.id.tvNextUpPriority);
+        View        viewDot         = row.findViewById(R.id.viewNextUpDot);
+        android.widget.LinearLayout layoutPriority = row.findViewById(R.id.layoutNextUpPriority);
 
         tvTitle.setText(task.getTitle());
         String due = DateUtils.isToday(task.getDueMillis()) ? "Today" : task.getDueDate();
         tvSub.setText(task.getSubject() + "  ·  " + due);
 
-        setPriorityBadge(tvPriority, task.getPriority());
+        applyPriorityBadge(tvPriority, viewDot, layoutPriority, task.getPriority());
 
-        // Tap opens TaskDetailActivity
         row.setOnClickListener(v -> {
             android.content.Intent intent = new android.content.Intent(
                     getContext(), com.studymate.app.activities.TaskDetailActivity.class);
@@ -236,25 +244,44 @@ public class HomeFragment extends Fragment {
         return row;
     }
 
-    // Colour the priority badge text and background
-    private void setPriorityBadge(TextView tv, String priority) {
+    // Apply dot colour, label colour and pill background — matches design
+    private void applyPriorityBadge(TextView tvLabel, View dot,
+                                     android.widget.LinearLayout pill, String priority) {
         if (priority == null) priority = "Low";
+        int textColor, bgColor, dotColor;
+        String label;
         switch (priority) {
             case "High":
-                tv.setText(R.string.priority_high);
-                tv.setTextColor(getResources().getColor(R.color.colorPriorityHigh, null));
-                tv.setBackgroundResource(R.drawable.bg_priority_high);
+                label     = getString(R.string.priority_high);
+                textColor = getResources().getColor(R.color.colorPriorityHigh, null);
+                bgColor   = getResources().getColor(R.color.colorPriorityHighBg, null);
+                dotColor  = textColor;
                 break;
             case "Medium":
-                tv.setText(R.string.priority_medium);
-                tv.setTextColor(getResources().getColor(R.color.colorPriorityMedium, null));
-                tv.setBackgroundResource(R.drawable.bg_priority_medium);
+                label     = getString(R.string.priority_medium);
+                textColor = getResources().getColor(R.color.colorPriorityMedium, null);
+                bgColor   = getResources().getColor(R.color.colorPriorityMediumBg, null);
+                dotColor  = textColor;
                 break;
             default:
-                tv.setText(R.string.priority_low);
-                tv.setTextColor(getResources().getColor(R.color.colorPriorityLow, null));
-                tv.setBackgroundResource(R.drawable.bg_priority_low);
+                label     = getString(R.string.priority_low);
+                textColor = getResources().getColor(R.color.colorPriorityLow, null);
+                bgColor   = getResources().getColor(R.color.colorPriorityLowBg, null);
+                dotColor  = textColor;
         }
+        tvLabel.setText(label);
+        tvLabel.setTextColor(textColor);
+
+        android.graphics.drawable.GradientDrawable dotBg = new android.graphics.drawable.GradientDrawable();
+        dotBg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        dotBg.setColor(dotColor);
+        dot.setBackground(dotBg);
+
+        android.graphics.drawable.GradientDrawable pillBg = new android.graphics.drawable.GradientDrawable();
+        pillBg.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+        pillBg.setCornerRadius(40f);
+        pillBg.setColor(bgColor);
+        pill.setBackground(pillBg);
     }
 
     // Update the study progress bar and label

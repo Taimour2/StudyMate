@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Next-up task row on Home screen -->
+<!-- Next-up task row on Home — matches design: checkbox | title+sub·date | dot+priority pill -->
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    app:cardCornerRadius="@dimen/card_radius"
+    app:cardCornerRadius="16dp"
     app:cardElevation="1dp"
     app:cardBackgroundColor="@color/colorSurface">
 
@@ -14,19 +14,19 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="14dp"
+        android:padding="16dp"
         android:gravity="center_vertical">
 
-        <!-- Unchecked box (visual only) -->
+        <!-- Unchecked box (visual only, not interactive) -->
         <CheckBox
-            android:layout_width="@dimen/touch_target"
-            android:layout_height="@dimen/touch_target"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:buttonTint="@color/colorPrimary"
             android:clickable="false"
             android:focusable="false"
-            android:layout_marginEnd="8dp" />
+            android:layout_marginEnd="12dp" />
 
-        <!-- Title + sub-line -->
+        <!-- Title + "Subject · Due" -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -39,27 +39,44 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/colorTextPrimary"
                 android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:layout_marginBottom="3dp" />
 
             <TextView
                 android:id="@+id/tvNextUpSub"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/colorTextSecondary"
-                android:textSize="12sp"
-                android:layout_marginTop="2dp" />
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Priority badge -->
-        <TextView
-            android:id="@+id/tvNextUpPriority"
+        <!-- Priority badge: dot + label in pill -->
+        <LinearLayout
+            android:id="@+id/layoutNextUpPriority"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:layout_marginStart="8dp">
+
+            <View
+                android:id="@+id/viewNextUpDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_dot"
+                android:layout_marginEnd="5dp" />
+
+            <TextView
+                android:id="@+id/tvNextUpPriority"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
     </LinearLayout>
 </androidx.cardview.widget.CardView>
