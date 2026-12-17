@@ -3,7 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.studymate.app">
 
-    <!-- Internet for Firebase + Glide banner -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
@@ -18,11 +17,10 @@
         android:theme="@style/Theme.StudyMate"
         tools:targetApi="31">
 
-        <!-- LAUNCHER: Splash -->
         <activity
             android:name=".activities.SplashActivity"
             android:exported="true"
-            android:theme="@style/Theme.StudyMate.Splash"
+            android:theme="@style/Theme.StudyMate.Gradient"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -33,11 +31,13 @@
         <activity
             android:name=".activities.LoginActivity"
             android:exported="false"
+            android:theme="@style/Theme.StudyMate.Gradient"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".activities.SignUpActivity"
             android:exported="false"
+            android:theme="@style/Theme.StudyMate.Gradient"
             android:windowSoftInputMode="adjustResize" />
 
         <activity

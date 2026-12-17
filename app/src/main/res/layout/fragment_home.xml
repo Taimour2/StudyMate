@@ -5,7 +5,7 @@
     android:id="@+id/scrollHome"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground">
+    android:background="@color/sm_background">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -33,7 +33,7 @@
                     android:id="@+id/tvDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/colorPrimary"
+                    android:textColor="@color/sm_primary"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.1" />
@@ -42,21 +42,27 @@
                     android:id="@+id/tvGreeting"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/colorTextPrimary"
+                    android:textColor="@color/sm_text_primary"
                     android:textSize="26sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <ImageView
-                android:id="@+id/ivAvatar"
+            <FrameLayout
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:background="@drawable/bg_avatar"
-                android:src="@drawable/ic_profile"
-                android:padding="11dp"
-                android:contentDescription="@string/cd_avatar" />
+                android:background="@drawable/bg_avatar_circle"
+                android:clipToOutline="true">
+
+                <ImageView
+                    android:id="@+id/ivAvatar"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_profile"
+                    android:contentDescription="@string/cd_avatar" />
+            </FrameLayout>
         </RelativeLayout>
 
         <!-- ===== BANNER CARD — deep indigo, text overlay ===== -->
@@ -67,7 +73,7 @@
             android:layout_marginBottom="16dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:cardBackgroundColor="@color/colorPrimaryDark">
+            app:cardBackgroundColor="@color/sm_primaryDark">
 
             <ImageView
                 android:id="@+id/ivBanner"
@@ -118,7 +124,7 @@
             android:layout_marginBottom="12dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp"
-            app:cardBackgroundColor="@color/colorSurface">
+            app:cardBackgroundColor="@color/sm_surface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -136,7 +142,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/study_time_today"
-                        android:textColor="@color/colorTextPrimary"
+                        android:textColor="@color/sm_text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -145,7 +151,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0 / 120 min"
-                        android:textColor="@color/colorPrimary"
+                        android:textColor="@color/sm_primary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -157,8 +163,8 @@
                     android:layout_marginTop="10dp"
                     android:max="100"
                     android:progress="0"
-                    app:indicatorColor="@color/colorSecondary"
-                    app:trackColor="@color/colorChipBg"
+                    app:indicatorColor="@color/sm_teal"
+                    app:trackColor="@color/sm_primary_tint"
                     app:trackCornerRadius="4dp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -178,7 +184,7 @@
                 android:layout_marginEnd="6dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorSurface">
+                app:cardBackgroundColor="@color/sm_surface">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -190,7 +196,7 @@
                     <FrameLayout
                         android:layout_width="38dp"
                         android:layout_height="38dp"
-                        android:background="@drawable/bg_avatar"
+                        android:background="@drawable/bg_tile_indigo"
                         android:layout_marginEnd="10dp">
                         <ImageView
                             android:layout_width="20dp"
@@ -210,7 +216,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="@color/colorTextPrimary"
+                            android:textColor="@color/sm_text_primary"
                             android:textSize="24sp"
                             android:textStyle="bold" />
 
@@ -218,7 +224,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/label_due_today"
-                            android:textColor="@color/colorTextSecondary"
+                            android:textColor="@color/sm_text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -232,7 +238,7 @@
                 android:layout_marginStart="6dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/colorSurface">
+                app:cardBackgroundColor="@color/sm_surface">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -264,7 +270,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="@color/colorTextPrimary"
+                            android:textColor="@color/sm_text_primary"
                             android:textSize="24sp"
                             android:textStyle="bold" />
 
@@ -272,7 +278,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/label_pending"
-                            android:textColor="@color/colorTextSecondary"
+                            android:textColor="@color/sm_text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
@@ -286,7 +292,7 @@
             android:layout_marginBottom="20dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:cardBackgroundColor="@color/colorChipBg">
+            app:cardBackgroundColor="@color/sm_primary_tint">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -307,7 +313,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textColor="@color/colorPrimary"
+                    android:textColor="@color/sm_primary"
                     android:textSize="13sp" />
 
                 <ImageView
@@ -333,7 +339,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/next_up"
-                android:textColor="@color/colorTextPrimary"
+                android:textColor="@color/sm_text_primary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -342,7 +348,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/see_all"
-                android:textColor="@color/colorPrimary"
+                android:textColor="@color/sm_primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:padding="4dp" />
@@ -360,7 +366,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/no_upcoming_tasks"
-            android:textColor="@color/colorTextSecondary"
+            android:textColor="@color/sm_text_secondary"
             android:textSize="14sp"
             android:gravity="center"
             android:padding="16dp"

@@ -45,7 +45,8 @@ public class StudyLogAdapter extends RecyclerView.Adapter<StudyLogAdapter.LogVie
         StudyLog log = logs.get(position);
 
         h.tvSubject.setText(log.getSubject());
-        h.tvDate.setText(DateUtils.formatDisplay(log.getTimestamp()));
+        // "Wed, Dec 16 · 8:30 AM" format from DateUtils
+        h.tvDate.setText(DateUtils.sessionTime(log.getTimestamp()));
         h.tvMinutes.setText(log.getMinutes() + " min");
 
         // Long press triggers delete dialog in activity

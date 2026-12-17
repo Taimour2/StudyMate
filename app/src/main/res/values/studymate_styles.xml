@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.SM.Button.Base" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:height">52dp</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="elevation">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Widget.SM.Button.Primary" parent="Widget.SM.Button.Base">
+        <item name="backgroundTint">@color/sm_primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconTint">@color/white</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="Widget.SM.Button.Outlined" parent="Widget.SM.Button.Base">
+        <item name="backgroundTint">@color/sm_surface</item>
+        <item name="android:textColor">@color/sm_primary_dark</item>
+        <item name="iconTint">@color/sm_primary_dark</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/sm_border</item>
+    </style>
+    <style name="Widget.SM.Button.Tint" parent="Widget.SM.Button.Base">
+        <item name="backgroundTint">@color/sm_primary_tint</item>
+        <item name="android:textColor">@color/sm_primary_dark</item>
+        <item name="iconTint">@color/sm_primary_dark</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="Widget.SM.Button.Danger" parent="Widget.SM.Button.Base">
+        <item name="backgroundTint">@color/sm_error</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconTint">@color/white</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="Widget.SM.Button.DangerTint" parent="Widget.SM.Button.Base">
+        <item name="backgroundTint">@color/sm_error_tint</item>
+        <item name="android:textColor">@color/sm_error</item>
+        <item name="iconTint">@color/sm_error</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+</resources>

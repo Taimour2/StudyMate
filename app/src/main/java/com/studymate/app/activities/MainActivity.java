@@ -1,4 +1,4 @@
-﻿package com.studymate.app.activities;
+package com.studymate.app.activities;
 
 import android.os.Bundle;
 

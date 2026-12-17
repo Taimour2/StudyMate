@@ -121,7 +121,7 @@ public class AddEditTaskActivity extends AppCompatActivity {
             dueDateMillis = task.getDueMillis();
             dueDateText   = task.getDueDate();
             tvDueDate.setText(dueDateText);
-            tvDueDate.setTextColor(getResources().getColor(R.color.colorTextPrimary, null));
+            tvDueDate.setTextColor(getResources().getColor(R.color.sm_text_primary, null));
         }
 
         // Priority radio
@@ -146,7 +146,7 @@ public class AddEditTaskActivity extends AppCompatActivity {
             dueDateMillis = chosen.getTimeInMillis();
             dueDateText   = DateUtils.formatMillis(dueDateMillis);
             tvDueDate.setText(dueDateText);
-            tvDueDate.setTextColor(getResources().getColor(R.color.colorTextPrimary, null));
+            tvDueDate.setTextColor(getResources().getColor(R.color.sm_text_primary, null));
         },
         cal.get(Calendar.YEAR),
         cal.get(Calendar.MONTH),

@@ -128,6 +128,7 @@
     <string name="label_edit_name">Edit Name</string>
     <string name="hint_new_name">New name</string>
     <string name="label_daily_goal">Daily Goal (min): %1$d</string>
+    <string name="label_daily_goal_title">Daily study goal</string>
     <string name="label_focus_length">Focus Length</string>
     <string name="label_dark_mode">Dark Mode</string>
     <string name="btn_logout">Logout</string>

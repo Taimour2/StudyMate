@@ -186,19 +186,22 @@ public class TasksFragment extends Fragment implements TaskAdapter.TaskListener 
     // Change active filter and update chip visuals
     private void setFilter(String filter) {
         activeFilter = filter;
-        // Reset all chips to unselected style
-        chipAll.setBackgroundResource(R.drawable.bg_chip_unselected);
-        chipAll.setTextColor(getResources().getColor(R.color.colorTextPrimary, null));
-        chipPending.setBackgroundResource(R.drawable.bg_chip_unselected);
-        chipPending.setTextColor(getResources().getColor(R.color.colorTextPrimary, null));
-        chipDone.setBackgroundResource(R.drawable.bg_chip_unselected);
-        chipDone.setTextColor(getResources().getColor(R.color.colorTextPrimary, null));
 
-        // Highlight selected chip
-        TextView selected = filter.equals("all") ? chipAll
-                : filter.equals("pending") ? chipPending : chipDone;
-        selected.setBackgroundResource(R.drawable.bg_chip_selected);
-        selected.setTextColor(getResources().getColor(R.color.white, null));
+        // Reset ALL chips to unselected style first
+        int unselectedBg   = R.drawable.bg_chip;
+        int unselectedText = R.color.sm_text_primary;
+        chipAll.setBackgroundResource(unselectedBg);
+        chipAll.setTextColor(requireContext().getColor(unselectedText));
+        chipPending.setBackgroundResource(unselectedBg);
+        chipPending.setTextColor(requireContext().getColor(unselectedText));
+        chipDone.setBackgroundResource(unselectedBg);
+        chipDone.setTextColor(requireContext().getColor(unselectedText));
+
+        // Apply SELECTED style to the active chip
+        TextView selected = filter.equals("pending") ? chipPending
+                : filter.equals("done") ? chipDone : chipAll;
+        selected.setBackgroundResource(R.drawable.bg_chip_selected);   // filled indigo
+        selected.setTextColor(requireContext().getColor(R.color.white));
 
         applyFilterAndSearch();
     }

@@ -19,7 +19,7 @@ import com.studymate.app.utils.DateUtils;
 
 import java.util.List;
 
-// RecyclerView adapter — displays task cards matching the Figma design
+// RecyclerView adapter â€” displays task cards matching the Figma design
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
     // Callback interface for item events
@@ -50,7 +50,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     public void onBindViewHolder(@NonNull TaskViewHolder h, int position) {
         Task task = tasks.get(position);
 
-        // Title — strike-through when completed
+        // Title â€” strike-through when completed
         h.tvTitle.setText(task.getTitle());
         if (task.isCompleted()) {
             h.tvTitle.setPaintFlags(h.tvTitle.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
@@ -63,7 +63,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         // Subject pill
         h.tvSubject.setText(task.getSubject());
 
-        // Due date — show "Today" or "Tomorrow" if applicable, else raw date string
+        // Due date â€” show "Today" or "Tomorrow" if applicable, else raw date string
         h.tvDueDate.setText(formatDueLabel(task.getDueMillis(), task.getDueDate()));
 
         // Checkbox
@@ -114,21 +114,21 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         switch (priority) {
             case "High":
                 label     = context.getString(R.string.priority_high);
-                textColor = context.getColor(R.color.colorPriorityHigh);
-                bgColor   = context.getColor(R.color.colorPriorityHighBg);
-                dotColor  = context.getColor(R.color.colorPriorityHigh);
+                textColor = context.getColor(R.color.sm_high_text);
+                bgColor   = context.getColor(R.color.sm_high_bg);
+                dotColor  = context.getColor(R.color.sm_high_text);
                 break;
             case "Medium":
                 label     = context.getString(R.string.priority_medium);
-                textColor = context.getColor(R.color.colorPriorityMedium);
-                bgColor   = context.getColor(R.color.colorPriorityMediumBg);
-                dotColor  = context.getColor(R.color.colorPriorityMedium);
+                textColor = context.getColor(R.color.sm_medium_text);
+                bgColor   = context.getColor(R.color.sm_medium_bg);
+                dotColor  = context.getColor(R.color.sm_medium_text);
                 break;
             default:
                 label     = context.getString(R.string.priority_low);
-                textColor = context.getColor(R.color.colorPriorityLow);
-                bgColor   = context.getColor(R.color.colorPriorityLowBg);
-                dotColor  = context.getColor(R.color.colorPriorityLow);
+                textColor = context.getColor(R.color.sm_low_text);
+                bgColor   = context.getColor(R.color.sm_low_bg);
+                dotColor  = context.getColor(R.color.sm_low_text);
         }
 
         h.tvPriority.setText(label);

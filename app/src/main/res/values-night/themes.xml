@@ -1,29 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Dark-mode overrides — parent is the light theme so shapes are inherited -->
-    <style name="Theme.StudyMate" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorSecondary</item>
-        <item name="colorSecondary">@color/colorSecondary</item>
-        <item name="android:colorBackground">@color/colorBackgroundDark</item>
-        <item name="colorSurface">@color/colorSurfaceDark</item>
-        <item name="colorError">@color/colorError</item>
-        <item name="android:textColorPrimary">@color/white</item>
-        <item name="android:textColorSecondary">#9CA3AF</item>
-        <item name="android:windowBackground">@color/colorBackgroundDark</item>
-        <!-- Shape styles are defined in values/themes.xml and resolved at runtime -->
-        <item name="shapeAppearanceSmallComponent">@style/ShapeSmall</item>
-        <item name="shapeAppearanceMediumComponent">@style/ShapeMedium</item>
-        <item name="shapeAppearanceLargeComponent">@style/ShapeLarge</item>
+    <style name="Theme.StudyMate" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand -->
+        <item name="colorPrimary">@color/sm_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/sm_primary_tint</item>
+        <item name="colorOnPrimaryContainer">@color/sm_primary_dark</item>
+        <item name="colorSecondary">@color/sm_teal</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <!-- Surfaces -->
+        <item name="colorSurface">@color/sm_surface</item>
+        <item name="colorOnSurface">@color/sm_text_primary</item>
+        <item name="colorSurfaceVariant">@color/sm_primary_tint</item>
+        <item name="android:colorBackground">@color/sm_background</item>
+        <item name="android:windowBackground">@color/sm_background</item>
+        <!-- Error -->
+        <item name="colorError">@color/sm_error</item>
+        <item name="colorOnError">@color/white</item>
+        <!-- Fonts — Poppins everywhere -->
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+        <!-- Shapes from spec: 20dp cards, 16dp controls -->
+        <item name="shapeAppearanceSmallComponent">@style/SM.ShapeSmall</item>
+        <item name="shapeAppearanceMediumComponent">@style/SM.ShapeMedium</item>
+        <item name="shapeAppearanceLargeComponent">@style/SM.ShapeLarge</item>
+        <!-- Disable ripple on status/nav bars -->
+        <item name="android:statusBarColor">@color/sm_background</item>
+        <item name="android:navigationBarColor">@color/sm_background</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <!-- Splash stays indigo even in dark mode -->
-    <style name="Theme.StudyMate.Splash" parent="Theme.StudyMate">
-        <item name="android:windowBackground">@color/colorPrimary</item>
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:statusBarColor">@color/colorPrimary</item>
-        <item name="android:navigationBarColor">@color/colorPrimary</item>
+    <!-- Splash / Auth: gradient bg, transparent status bar, light icons -->
+    <style name="Theme.StudyMate.Gradient" parent="Theme.StudyMate">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@drawable/bg_gradient_primary</item>
     </style>
 
 </resources>

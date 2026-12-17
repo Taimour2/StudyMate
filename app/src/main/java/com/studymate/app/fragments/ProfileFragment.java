@@ -1,4 +1,4 @@
-﻿package com.studymate.app.fragments;
+package com.studymate.app.fragments;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -36,7 +36,7 @@ public class ProfileFragment extends Fragment {
     private SeekBar        seekDailyGoal;
     private Spinner        spinnerFocusLength;
     private SwitchMaterial switchDarkMode;
-    private Button         btnEditName, btnLogout;
+    private Button         btnLogout;
 
     private FirebaseFirestore    db;
     private ListenerRegistration taskListener;
@@ -69,7 +69,6 @@ public class ProfileFragment extends Fragment {
         seekDailyGoal      = view.findViewById(R.id.seekDailyGoal);
         spinnerFocusLength = view.findViewById(R.id.spinnerFocusLength);
         switchDarkMode     = view.findViewById(R.id.switchDarkMode);
-        btnEditName        = view.findViewById(R.id.btnEditName);
         btnLogout          = view.findViewById(R.id.btnLogout);
 
         // Fill profile data from prefs
@@ -119,11 +118,13 @@ public class ProfileFragment extends Fragment {
             prefs.setDarkMode(checked);
             AppCompatDelegate.setDefaultNightMode(
                     checked ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
-            // recreate() is safe here — MainActivity saves the selected tab
             if (getActivity() != null) getActivity().recreate();
         });
 
-        btnEditName.setOnClickListener(v -> showEditNameDialog());
+        // Tap name or avatar to edit name (btnEditName is gone in layout)
+        tvProfileName.setOnClickListener(v -> showEditNameDialog());
+        view.findViewById(R.id.ivProfileAvatar).setOnClickListener(v -> showEditNameDialog());
+
         btnLogout.setOnClickListener(v -> showLogoutDialog());
     }
 

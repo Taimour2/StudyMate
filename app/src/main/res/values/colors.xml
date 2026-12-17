@@ -1,42 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    All color references in layouts and code must use @color/sm_* names.
+    This file keeps Android-required aliases so Material theme attributes resolve.
+    Actual values come from studymate_colors.xml (copied from the asset pack).
+-->
 <resources>
-    <!-- Brand -->
-    <color name="colorPrimary">#4F46E5</color>
-    <color name="colorPrimaryDark">#3730A3</color>
-    <color name="colorSecondary">#14B8A6</color>
+    <!-- Required by legacy MaterialComponents for status-bar tinting -->
+    <color name="colorPrimary">@color/sm_primary</color>
+    <color name="colorPrimaryDark">@color/sm_primary_dark</color>
+    <color name="colorAccent">@color/sm_teal</color>
 
-    <!-- Backgrounds -->
-    <color name="colorBackground">#F8FAFC</color>
-    <color name="colorSurface">#FFFFFF</color>
+    <!-- Compatibility aliases -->
+    <color name="colorTextSecondary">@color/sm_text_secondary</color>
+    <color name="colorSurface">@color/sm_surface</color>
+    <color name="colorChipBg">@color/sm_search_bg</color>
+    <color name="colorPriorityHighBg">@color/sm_high_bg</color>
+    <color name="colorPriorityLowBg">@color/sm_low_bg</color>
+    <color name="colorPriorityMediumBg">@color/sm_medium_bg</color>
+    <color name="colorSplashEnd">@color/sm_primary_dark</color>
+    <color name="colorSplashStart">@color/sm_primary</color>
+    <color name="sm_high_textBg">@color/sm_high_bg</color>
+    <color name="sm_primaryDark">@color/sm_primary_dark</color>
 
-    <!-- Text -->
-    <color name="colorTextPrimary">#111827</color>
-    <color name="colorTextSecondary">#6B7280</color>
-
-    <!-- Semantic -->
-    <color name="colorError">#EF4444</color>
-    <color name="colorPriorityHigh">#EF4444</color>
-    <color name="colorPriorityMedium">#F59E0B</color>
-    <color name="colorPriorityLow">#22C55E</color>
-
-    <!-- Priority badge backgrounds (10% alpha) -->
-    <color name="colorPriorityHighBg">#20EF4444</color>
-    <color name="colorPriorityMediumBg">#20F59E0B</color>
-    <color name="colorPriorityLowBg">#2022C55E</color>
-
-    <!-- Subject chip background -->
-    <color name="colorChipBg">#EEF2FF</color>
-    <color name="colorChipText">#4F46E5</color>
-
-    <!-- White / black -->
+    <!-- White / black kept for compatibility -->
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
-
-    <!-- Splash / wave gradient stops -->
-    <color name="colorSplashStart">#3730A3</color>
-    <color name="colorSplashEnd">#4F46E5</color>
-
-    <!-- Dark-mode surface override (defined here, overridden in values-night) -->
-    <color name="colorSurfaceDark">#1E1E2E</color>
-    <color name="colorBackgroundDark">#12121F</color>
 </resources>

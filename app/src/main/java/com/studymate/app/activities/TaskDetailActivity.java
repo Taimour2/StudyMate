@@ -82,7 +82,7 @@ public class TaskDetailActivity extends AppCompatActivity {
         tvDetailTitle.setText(task.getTitle());
         tvDetailSubject.setText(task.getSubject());
         tvDetailDueDate.setText(task.getDueDate() != null && !task.getDueDate().isEmpty()
-                ? task.getDueDate() : "—");
+                ? task.getDueDate() : "â€”");
         tvDetailCreated.setText(DateUtils.formatDisplay(task.getCreatedAt()));
 
         // Description card: only show if description is not empty
@@ -97,7 +97,7 @@ public class TaskDetailActivity extends AppCompatActivity {
         // Status label and toggle button text
         updateStatusViews();
 
-        // Priority badge — dot + pill matching design
+        // Priority badge â€” dot + pill matching design
         setPriorityBadge(tvDetailPriority, viewPriorityDot, layoutDetailPriority, task.getPriority());
     }
 
@@ -105,16 +105,16 @@ public class TaskDetailActivity extends AppCompatActivity {
     private void updateStatusViews() {
         if (task.isCompleted()) {
             tvDetailStatus.setText(getString(R.string.status_completed));
-            tvDetailStatus.setTextColor(getResources().getColor(R.color.colorPriorityLow, null));
+            tvDetailStatus.setTextColor(getResources().getColor(R.color.sm_low_text, null));
             btnToggleStatus.setText(getString(R.string.btn_mark_pending));
             btnToggleStatus.setBackgroundTintList(
-                    getResources().getColorStateList(R.color.colorTextSecondary, null));
+                    getResources().getColorStateList(R.color.sm_text_secondary, null));
         } else {
             tvDetailStatus.setText(getString(R.string.status_pending));
-            tvDetailStatus.setTextColor(getResources().getColor(R.color.colorPriorityMedium, null));
+            tvDetailStatus.setTextColor(getResources().getColor(R.color.sm_medium_text, null));
             btnToggleStatus.setText(getString(R.string.btn_mark_done));
             btnToggleStatus.setBackgroundTintList(
-                    getResources().getColorStateList(R.color.colorSecondary, null));
+                    getResources().getColorStateList(R.color.sm_teal, null));
         }
     }
 
@@ -180,7 +180,7 @@ public class TaskDetailActivity extends AppCompatActivity {
         }
     }
 
-    // Set priority badge — dot colour + text colour + pill background
+    // Set priority badge â€” dot colour + text colour + pill background
     private void setPriorityBadge(TextView tv, View dot,
                                    LinearLayout pill, String priority) {
         if (priority == null) priority = "Low";
@@ -189,18 +189,18 @@ public class TaskDetailActivity extends AppCompatActivity {
         switch (priority) {
             case "High":
                 label     = getString(R.string.priority_high);
-                textColor = getColor(R.color.colorPriorityHigh);
-                bgColor   = getColor(R.color.colorPriorityHighBg);
+                textColor = getColor(R.color.sm_high_text);
+                bgColor   = getColor(R.color.sm_high_bg);
                 break;
             case "Medium":
                 label     = getString(R.string.priority_medium);
-                textColor = getColor(R.color.colorPriorityMedium);
-                bgColor   = getColor(R.color.colorPriorityMediumBg);
+                textColor = getColor(R.color.sm_medium_text);
+                bgColor   = getColor(R.color.sm_medium_bg);
                 break;
             default:
                 label     = getString(R.string.priority_low);
-                textColor = getColor(R.color.colorPriorityLow);
-                bgColor   = getColor(R.color.colorPriorityLowBg);
+                textColor = getColor(R.color.sm_low_text);
+                bgColor   = getColor(R.color.sm_low_bg);
         }
         tv.setText(label);
         tv.setTextColor(textColor);

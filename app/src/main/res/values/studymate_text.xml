@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.SM" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:textColor">@color/sm_text_primary</item>
+    </style>
+    <style name="TextAppearance.SM.Display" parent="TextAppearance.SM">
+        <item name="android:textSize">40sp</item><item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.SM.Headline" parent="TextAppearance.SM">
+        <item name="android:textSize">28sp</item><item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.SM.Title" parent="TextAppearance.SM">
+        <item name="android:textSize">20sp</item><item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.SM.CardTitle" parent="TextAppearance.SM">
+        <item name="android:textSize">16sp</item><item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.SM.Body" parent="TextAppearance.SM">
+        <item name="android:textSize">14sp</item><item name="android:textColor">@color/sm_text_secondary</item>
+    </style>
+    <style name="TextAppearance.SM.Caption" parent="TextAppearance.SM">
+        <item name="android:textSize">12sp</item><item name="android:textColor">@color/sm_text_secondary</item>
+    </style>
+    <style name="TextAppearance.SM.Eyebrow" parent="TextAppearance.SM">
+        <item name="android:textSize">12sp</item><item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.15</item><item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/sm_eyebrow</item>
+    </style>
+    <style name="TextAppearance.SM.FieldLabel" parent="TextAppearance.SM">
+        <item name="android:textSize">14sp</item><item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.SM.Button" parent="TextAppearance.SM">
+        <item name="android:textSize">16sp</item><item name="android:textStyle">bold</item>
+    </style>
+</resources>

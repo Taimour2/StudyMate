@@ -231,7 +231,7 @@ public class HomeFragment extends Fragment {
 
         tvTitle.setText(task.getTitle());
         String due = DateUtils.isToday(task.getDueMillis()) ? "Today" : task.getDueDate();
-        tvSub.setText(task.getSubject() + "  ·  " + due);
+        tvSub.setText(task.getSubject() + "  Â·  " + due);
 
         applyPriorityBadge(tvPriority, viewDot, layoutPriority, task.getPriority());
 
@@ -244,7 +244,7 @@ public class HomeFragment extends Fragment {
         return row;
     }
 
-    // Apply dot colour, label colour and pill background — matches design
+    // Apply dot colour, label colour and pill background â€” matches design
     private void applyPriorityBadge(TextView tvLabel, View dot,
                                      android.widget.LinearLayout pill, String priority) {
         if (priority == null) priority = "Low";
@@ -253,20 +253,20 @@ public class HomeFragment extends Fragment {
         switch (priority) {
             case "High":
                 label     = getString(R.string.priority_high);
-                textColor = getResources().getColor(R.color.colorPriorityHigh, null);
-                bgColor   = getResources().getColor(R.color.colorPriorityHighBg, null);
+                textColor = getResources().getColor(R.color.sm_high_text, null);
+                bgColor   = getResources().getColor(R.color.sm_high_bg, null);
                 dotColor  = textColor;
                 break;
             case "Medium":
                 label     = getString(R.string.priority_medium);
-                textColor = getResources().getColor(R.color.colorPriorityMedium, null);
-                bgColor   = getResources().getColor(R.color.colorPriorityMediumBg, null);
+                textColor = getResources().getColor(R.color.sm_medium_text, null);
+                bgColor   = getResources().getColor(R.color.sm_medium_bg, null);
                 dotColor  = textColor;
                 break;
             default:
                 label     = getString(R.string.priority_low);
-                textColor = getResources().getColor(R.color.colorPriorityLow, null);
-                bgColor   = getResources().getColor(R.color.colorPriorityLowBg, null);
+                textColor = getResources().getColor(R.color.sm_low_text, null);
+                bgColor   = getResources().getColor(R.color.sm_low_bg, null);
                 dotColor  = textColor;
         }
         tvLabel.setText(label);

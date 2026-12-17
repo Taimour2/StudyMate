@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark mode overrides (used when Profile > Dark mode is on). -->
+<resources>
+    <color name="sm_primary_dark">#A5B4FC</color>
+    <color name="sm_primary_tint">#2A2766</color>
+    <color name="sm_teal_tint">#12332F</color>
+    <color name="sm_teal_dark">#5EEAD4</color>
+    <color name="sm_background">#0F172A</color>
+    <color name="sm_surface">#1E293B</color>
+    <color name="sm_border">#334155</color>
+    <color name="sm_search_bg">#1E293B</color>
+    <color name="sm_text_primary">#F1F5F9</color>
+    <color name="sm_text_secondary">#94A3B8</color>
+    <color name="sm_text_hint">#94A3B8</color>
+    <color name="sm_eyebrow">#A5B4FC</color>
+    <color name="sm_error_tint">#3B1D1D</color>
+    <color name="sm_high_bg">#3B1D1D</color>
+    <color name="sm_high_text">#FCA5A5</color>
+    <color name="sm_medium_bg">#3A2E12</color>
+    <color name="sm_medium_text">#FCD34D</color>
+    <color name="sm_low_bg">#123022</color>
+    <color name="sm_low_text">#86EFAC</color>
+    <color name="sm_ring_track">#3B3A6B</color>
+    <color name="sm_overlay">#99000000</color>
+</resources>

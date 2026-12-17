@@ -1,28 +1,28 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:fitsSystemWindows="true"
-    android:background="@color/colorBackground">
+    android:background="@color/sm_background">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/colorSurface"
+        android:background="@color/sm_surface"
         android:elevation="4dp"
-        app:navigationIcon="@drawable/ic_back"
+        app:navigationIcon="@drawable/ic_arrow_back"
         app:navigationContentDescription="@string/cd_back"
-        app:titleTextColor="@color/colorTextPrimary" />
+        app:titleTextColor="@color/sm_text_primary" />
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progressSave"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        app:indeterminate="true"
+        android:indeterminate="true"
         app:trackCornerRadius="0dp" />
 
     <ScrollView
@@ -39,7 +39,7 @@
             android:paddingBottom="32dp">
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Task Title *" android:textColor="@color/colorTextPrimary"
+                android:text="Task Title *" android:textColor="@color/sm_text_primary"
                 android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -56,7 +56,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Description" android:textColor="@color/colorTextPrimary"
+                android:text="Description" android:textColor="@color/sm_text_primary"
                 android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -74,24 +74,24 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/label_subject" android:textColor="@color/colorTextPrimary"
+                android:text="@string/label_subject" android:textColor="@color/sm_text_primary"
                 android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
 
             <Spinner android:id="@+id/spinnerSubject" android:layout_width="match_parent"
-                android:layout_height="52dp" android:background="@drawable/bg_input_field"
+                android:layout_height="52dp" android:background="@drawable/bg_input"
                 android:paddingStart="12dp" android:paddingEnd="12dp" android:layout_marginBottom="16dp" />
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/label_due_date" android:textColor="@color/colorTextPrimary"
+                android:text="@string/label_due_date" android:textColor="@color/sm_text_primary"
                 android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
-                android:orientation="horizontal" android:background="@drawable/bg_input_field"
+                android:orientation="horizontal" android:background="@drawable/bg_input"
                 android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp"
                 android:layout_marginBottom="16dp">
                 <TextView android:id="@+id/tvDueDate" android:layout_width="0dp"
                     android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/hint_pick_date" android:textColor="@color/colorTextSecondary"
+                    android:text="@string/hint_pick_date" android:textColor="@color/sm_text_secondary"
                     android:textSize="14sp" />
                 <ImageView android:id="@+id/ivPickDate" android:layout_width="48dp"
                     android:layout_height="48dp" android:src="@drawable/ic_calendar"
@@ -99,7 +99,7 @@
             </LinearLayout>
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="@string/label_priority" android:textColor="@color/colorTextPrimary"
+                android:text="@string/label_priority" android:textColor="@color/sm_text_primary"
                 android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
 
             <RadioGroup android:id="@+id/rgPriority" android:layout_width="match_parent"
@@ -107,21 +107,21 @@
                 android:layout_marginBottom="24dp">
                 <RadioButton android:id="@+id/rbHigh" android:layout_width="0dp"
                     android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/priority_high" android:buttonTint="@color/colorPriorityHigh"
-                    android:textColor="@color/colorPriorityHigh" />
+                    android:text="@string/priority_high" android:buttonTint="@color/sm_high_text"
+                    android:textColor="@color/sm_high_text" />
                 <RadioButton android:id="@+id/rbMedium" android:layout_width="0dp"
                     android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/priority_medium" android:buttonTint="@color/colorPriorityMedium"
-                    android:textColor="@color/colorPriorityMedium" />
+                    android:text="@string/priority_medium" android:buttonTint="@color/sm_medium_text"
+                    android:textColor="@color/sm_medium_text" />
                 <RadioButton android:id="@+id/rbLow" android:layout_width="0dp"
                     android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="@string/priority_low" android:buttonTint="@color/colorPriorityLow"
-                    android:textColor="@color/colorPriorityLow" android:checked="true" />
+                    android:text="@string/priority_low" android:buttonTint="@color/sm_low_text"
+                    android:textColor="@color/sm_low_text" android:checked="true" />
             </RadioGroup>
 
             <Button android:id="@+id/btnSave" android:layout_width="match_parent"
                 android:layout_height="48dp" android:text="@string/btn_save"
-                android:textColor="@color/white" android:backgroundTint="@color/colorPrimary"
+                android:textColor="@color/white" android:backgroundTint="@color/sm_primary"
                 app:cornerRadius="12dp" />
 
         </LinearLayout>

@@ -1,45 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
     <!-- ============================================================
-         Main app theme — MaterialComponents DayNight (auto dark mode)
+         Main app theme — Material 3 DayNight, Poppins, sm_* colors
          ============================================================ -->
-    <style name="Theme.StudyMate" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorSecondary</item>
-        <item name="colorSecondary">@color/colorSecondary</item>
-        <item name="android:colorBackground">@color/colorBackground</item>
-        <item name="colorSurface">@color/colorSurface</item>
-        <item name="colorError">@color/colorError</item>
-        <item name="android:textColorPrimary">@color/colorTextPrimary</item>
-        <item name="android:textColorSecondary">@color/colorTextSecondary</item>
-        <item name="android:windowBackground">@color/colorBackground</item>
-        <item name="shapeAppearanceSmallComponent">@style/ShapeSmall</item>
-        <item name="shapeAppearanceMediumComponent">@style/ShapeMedium</item>
-        <item name="shapeAppearanceLargeComponent">@style/ShapeLarge</item>
+    <style name="Theme.StudyMate" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand -->
+        <item name="colorPrimary">@color/sm_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/sm_primary_tint</item>
+        <item name="colorOnPrimaryContainer">@color/sm_primary_dark</item>
+        <item name="colorSecondary">@color/sm_teal</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <!-- Surfaces -->
+        <item name="colorSurface">@color/sm_surface</item>
+        <item name="colorOnSurface">@color/sm_text_primary</item>
+        <item name="colorSurfaceVariant">@color/sm_primary_tint</item>
+        <item name="android:colorBackground">@color/sm_background</item>
+        <item name="android:windowBackground">@color/sm_background</item>
+        <!-- Error -->
+        <item name="colorError">@color/sm_error</item>
+        <item name="colorOnError">@color/white</item>
+        <!-- Fonts — Poppins everywhere -->
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="fontFamily">@font/poppins</item>
+        <!-- Shapes from spec: 20dp cards, 16dp controls -->
+        <item name="shapeAppearanceSmallComponent">@style/SM.ShapeSmall</item>
+        <item name="shapeAppearanceMediumComponent">@style/SM.ShapeMedium</item>
+        <item name="shapeAppearanceLargeComponent">@style/SM.ShapeLarge</item>
+        <!-- Disable ripple on status/nav bars -->
+        <item name="android:statusBarColor">@color/sm_background</item>
+        <item name="android:navigationBarColor">@color/sm_background</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <!-- Splash screen: solid primary colour, fullscreen -->
-    <style name="Theme.StudyMate.Splash" parent="Theme.StudyMate">
-        <item name="android:windowBackground">@color/colorPrimary</item>
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:statusBarColor">@color/colorPrimary</item>
-        <item name="android:navigationBarColor">@color/colorPrimary</item>
+    <!-- Splash / Auth: gradient bg, transparent status bar, light icons -->
+    <style name="Theme.StudyMate.Gradient" parent="Theme.StudyMate">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@drawable/bg_gradient_primary</item>
     </style>
 
     <!-- ============================================================
-         Shape appearances — defined ONCE here, referenced everywhere
+         Shape appearances
          ============================================================ -->
-    <style name="ShapeSmall" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+    <style name="SM.ShapeSmall" parent="ShapeAppearance.Material3.SmallComponent">
         <item name="cornerSize">8dp</item>
     </style>
-
-    <style name="ShapeMedium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
-        <item name="cornerSize">12dp</item>
+    <style name="SM.ShapeMedium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="SM.ShapeLarge" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerSize">20dp</item>
     </style>
 
-    <style name="ShapeLarge" parent="ShapeAppearance.MaterialComponents.LargeComponent">
-        <item name="cornerSize">16dp</item>
+    <style name="ShapeSmall" parent="SM.ShapeSmall" />
+    <style name="ShapeMedium" parent="SM.ShapeMedium" />
+    <style name="ShapeLarge" parent="SM.ShapeLarge" />
+    <!-- ============================================================
+         Text appearances
+         ============================================================ -->
+    <style name="TextAppearance.SM.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:textColor">@color/sm_text_primary</item>
     </style>
 
 </resources>

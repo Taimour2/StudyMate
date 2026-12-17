@@ -8,7 +8,7 @@
     android:layout_marginBottom="10dp"
     app:cardCornerRadius="16dp"
     app:cardElevation="2dp"
-    app:cardBackgroundColor="@color/colorSurface">
+    app:cardBackgroundColor="@color/sm_surface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -22,7 +22,7 @@
             android:id="@+id/cbTask"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:buttonTint="@color/colorPrimary"
+            android:buttonTint="@color/sm_primary"
             android:layout_marginEnd="12dp" />
 
         <!-- Middle: title / subject pill + due date -->
@@ -36,7 +36,7 @@
                 android:id="@+id/tvTaskTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/colorTextPrimary"
+                android:textColor="@color/sm_text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:maxLines="1"
@@ -54,8 +54,8 @@
                     android:id="@+id/tvSubject"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_subject_chip"
-                    android:textColor="@color/colorChipText"
+                    android:background="@drawable/bg_pill_indigo"
+                    android:textColor="@color/sm_primary_dark"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:paddingStart="10dp"
@@ -68,7 +68,7 @@
                     android:id="@+id/tvDueDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/colorTextSecondary"
+                    android:textColor="@color/sm_text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>

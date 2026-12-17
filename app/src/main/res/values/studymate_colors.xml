@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exact colours sampled from the Figma screens. All names start with sm_ so they never clash with other colors.xml entries. -->
+<resources>
+    <color name="sm_primary">#4F46E5</color>
+    <color name="sm_primary_dark">#3730A3</color>
+    <color name="sm_indigo_900">#312E81</color>
+    <color name="sm_primary_tint">#F0EDFE</color>
+    <color name="sm_teal">#14B8A6</color>
+    <color name="sm_teal_dark">#115E59</color>
+    <color name="sm_teal_tint">#E2F7F2</color>
+    <color name="sm_background">#F8FAFC</color>
+    <color name="sm_surface">#FFFFFF</color>
+    <color name="sm_border">#E2E8F0</color>
+    <color name="sm_search_bg">#EFF2F7</color>
+    <color name="sm_text_primary">#12142B</color>
+    <color name="sm_text_secondary">#4B5563</color>
+    <color name="sm_text_hint">#6B7280</color>
+    <color name="sm_eyebrow">#4338CA</color>
+    <color name="sm_error">#B91C1C</color>
+    <color name="sm_error_tint">#FDEBEB</color>
+    <color name="sm_high">#EF4444</color>
+    <color name="sm_high_bg">#FDEBEB</color>
+    <color name="sm_high_text">#991B1B</color>
+    <color name="sm_medium">#F59E0B</color>
+    <color name="sm_medium_bg">#FFF4D8</color>
+    <color name="sm_medium_text">#92400E</color>
+    <color name="sm_low">#22C55E</color>
+    <color name="sm_low_bg">#E6F8EA</color>
+    <color name="sm_low_text">#166534</color>
+    <color name="sm_bar_indigo">#4F46E5</color>
+    <color name="sm_bar_teal">#14B8A6</color>
+    <color name="sm_bar_light">#818CF8</color>
+    <color name="sm_ring_track">#DDDAF7</color>
+    <color name="sm_overlay">#996B6A7A</color>
+    <color name="sm_on_gradient">#FFFFFF</color>
+    <color name="sm_on_gradient_soft">#DDE0FF</color>
+</resources>

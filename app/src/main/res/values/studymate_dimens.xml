@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="sm_screen_padding">16dp</dimen>
+    <dimen name="sm_radius_card">20dp</dimen>
+    <dimen name="sm_radius_control">16dp</dimen>
+    <dimen name="sm_control_height">52dp</dimen>
+    <dimen name="sm_bottom_nav_height">76dp</dimen>
+    <dimen name="sm_header_height_auth">250dp</dimen>
+    <dimen name="sm_avatar_profile">88dp</dimen>
+    <dimen name="sm_ring_size">240dp</dimen>
+</resources>
