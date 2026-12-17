@@ -1,6 +1,7 @@
 package com.studymate.app.activities;
 
 import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -26,6 +27,7 @@ import com.studymate.app.utils.DateUtils;
 
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 // One screen used for both creating a new task and editing an existing one
@@ -34,7 +36,7 @@ public class AddEditTaskActivity extends AppCompatActivity {
     private TextInputLayout    tilTitle, tilDescription;
     private TextInputEditText  etTitle, etDescription;
     private Spinner            spinnerSubject;
-    private TextView           tvDueDate;
+    private TextView           tvDueDate, tvDueTime;
     private RadioGroup         rgPriority;
     private RadioButton        rbHigh, rbMedium, rbLow;
     private Button             btnSave;
@@ -43,9 +45,11 @@ public class AddEditTaskActivity extends AppCompatActivity {
     private FirebaseFirestore db;
     private String uid;
 
-    private Task   existingTask = null; // null = create mode
+    private Task   existingTask  = null;
     private long   dueDateMillis = 0;
     private String dueDateText   = "";
+    private int    dueHour       = -1;   // -1 means no time set
+    private int    dueMinute     = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +72,7 @@ public class AddEditTaskActivity extends AppCompatActivity {
         etDescription  = findViewById(R.id.etDescription);
         spinnerSubject = findViewById(R.id.spinnerSubject);
         tvDueDate      = findViewById(R.id.tvDueDate);
+        tvDueTime      = findViewById(R.id.tvDueTime);
         rgPriority     = findViewById(R.id.rgPriority);
         rbHigh         = findViewById(R.id.rbHigh);
         rbMedium       = findViewById(R.id.rbMedium);
@@ -86,6 +91,12 @@ public class AddEditTaskActivity extends AppCompatActivity {
         View.OnClickListener pickDate = v -> showDatePicker();
         ivPickDate.setOnClickListener(pickDate);
         tvDueDate.setOnClickListener(pickDate);
+
+        // --- Time picker ---
+        ImageView ivPickTime = findViewById(R.id.ivPickTime);
+        View.OnClickListener pickTime = v -> showTimePicker();
+        ivPickTime.setOnClickListener(pickTime);
+        tvDueTime.setOnClickListener(pickTime);
 
         // --- Check if edit mode (task passed as Serializable extra) ---
         if (getIntent().getSerializableExtra("task") != null) {
@@ -135,22 +146,46 @@ public class AddEditTaskActivity extends AppCompatActivity {
     // Open the system DatePickerDialog
     private void showDatePicker() {
         Calendar cal = Calendar.getInstance();
-        // If a date is already set, open picker at that date
         if (dueDateMillis > 0) cal.setTimeInMillis(dueDateMillis);
 
         new DatePickerDialog(this, (view, year, month, day) -> {
-            // Build a Calendar at midnight for the chosen day
             Calendar chosen = Calendar.getInstance();
-            chosen.set(year, month, day, 0, 0, 0);
+            chosen.set(year, month, day, dueHour >= 0 ? dueHour : 0,
+                    dueHour >= 0 ? dueMinute : 0, 0);
             chosen.set(Calendar.MILLISECOND, 0);
             dueDateMillis = chosen.getTimeInMillis();
             dueDateText   = DateUtils.formatMillis(dueDateMillis);
-            tvDueDate.setText(dueDateText);
+            tvDueDate.setText(DateUtils.formField(dueDateMillis));
             tvDueDate.setTextColor(getResources().getColor(R.color.sm_text_primary, null));
         },
         cal.get(Calendar.YEAR),
         cal.get(Calendar.MONTH),
         cal.get(Calendar.DAY_OF_MONTH)).show();
+    }
+
+    // Open the system TimePickerDialog
+    private void showTimePicker() {
+        Calendar cal = Calendar.getInstance();
+        int hour   = dueHour   >= 0 ? dueHour   : cal.get(Calendar.HOUR_OF_DAY);
+        int minute = dueHour   >= 0 ? dueMinute : cal.get(Calendar.MINUTE);
+
+        new TimePickerDialog(this, (view, h, m) -> {
+            dueHour   = h;
+            dueMinute = m;
+            // If a date is already set, bake the time into dueDateMillis
+            if (dueDateMillis > 0) {
+                Calendar c = Calendar.getInstance();
+                c.setTimeInMillis(dueDateMillis);
+                c.set(Calendar.HOUR_OF_DAY, h);
+                c.set(Calendar.MINUTE, m);
+                c.set(Calendar.SECOND, 0);
+                dueDateMillis = c.getTimeInMillis();
+            }
+            tvDueTime.setText(String.format(Locale.getDefault(),
+                    h >= 12 ? "%d:%02d PM" : "%d:%02d AM",
+                    h > 12 ? h - 12 : (h == 0 ? 12 : h), m));
+            tvDueTime.setTextColor(getResources().getColor(R.color.sm_text_primary, null));
+        }, hour, minute, false).show();
     }
 
     // Validate fields and either create or update
@@ -178,9 +213,34 @@ public class AddEditTaskActivity extends AppCompatActivity {
         setLoading(true);
 
         if (existingTask == null) {
-            createTask(title, description, subject, priority);
+            // Check for duplicate title before creating
+            checkDuplicateAndCreate(title, description, subject, priority);
         } else {
             updateTask(title, description, subject, priority);
+        }
+    }
+
+    // Query Firestore for a task with the same title; block save if found
+    private void checkDuplicateAndCreate(String title, String desc, String subject, String priority) {
+        try {
+            db.collection("users").document(uid).collection("tasks")
+                    .whereEqualTo("title", title)
+                    .limit(1)
+                    .get()
+                    .addOnSuccessListener(query -> {
+                        if (!query.isEmpty()) {
+                            setLoading(false);
+                            tilTitle.setError("A task with this title already exists.");
+                        } else {
+                            createTask(title, desc, subject, priority);
+                        }
+                    })
+                    .addOnFailureListener(e -> {
+                        // On error (e.g. offline) allow saving anyway
+                        createTask(title, desc, subject, priority);
+                    });
+        } catch (Exception e) {
+            createTask(title, desc, subject, priority);
         }
     }
 

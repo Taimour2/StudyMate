@@ -34,7 +34,7 @@
                 android:gravity="center"
                 android:layout_marginBottom="24dp">
 
-                <!-- Circular avatar -->
+                <!-- Circular avatar with profile icon -->
                 <FrameLayout
                     android:layout_width="@dimen/sm_avatar_profile"
                     android:layout_height="@dimen/sm_avatar_profile"
@@ -44,10 +44,10 @@
 
                     <ImageView
                         android:id="@+id/ivProfileAvatar"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:src="@drawable/img_avatar_default"
-                        android:scaleType="centerCrop"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_profile"
                         android:contentDescription="@string/cd_avatar" />
                 </FrameLayout>
 
@@ -96,41 +96,44 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="24dp">
+                android:layout_marginBottom="20dp">
 
                 <!-- Tasks card -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:minHeight="84dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    app:cardCornerRadius="20dp"
+                    android:layout_marginEnd="6dp"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/sm_surface">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:minHeight="84dp"
                         android:orientation="horizontal"
-                        android:padding="16dp"
+                        android:padding="14dp"
                         android:gravity="center_vertical">
 
                         <FrameLayout
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
                             android:background="@drawable/bg_tile_indigo"
-                            android:layout_marginEnd="12dp">
+                            android:layout_marginEnd="10dp">
                             <ImageView
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_tasks"
                                 android:contentDescription="@null" />
                         </FrameLayout>
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:orientation="vertical">
 
                             <TextView
@@ -139,7 +142,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="0"
                                 android:textColor="@color/sm_text_primary"
-                                android:textSize="26sp"
+                                android:textSize="22sp"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins" />
 
@@ -148,7 +151,9 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/label_total_tasks"
                                 android:textColor="@color/sm_text_secondary"
-                                android:textSize="13sp"
+                                android:textSize="12sp"
+                                android:maxLines="1"
+                                android:ellipsize="end"
                                 android:fontFamily="@font/poppins" />
                         </LinearLayout>
                     </LinearLayout>
@@ -158,35 +163,38 @@
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:minHeight="84dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    app:cardCornerRadius="20dp"
+                    android:layout_marginStart="6dp"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/sm_surface">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:minHeight="84dp"
                         android:orientation="horizontal"
-                        android:padding="16dp"
+                        android:padding="14dp"
                         android:gravity="center_vertical">
 
                         <FrameLayout
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
                             android:background="@drawable/bg_tile_teal"
-                            android:layout_marginEnd="12dp">
+                            android:layout_marginEnd="10dp">
                             <ImageView
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_check"
                                 android:contentDescription="@null" />
                         </FrameLayout>
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
                             android:orientation="vertical">
 
                             <TextView
@@ -195,7 +203,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="0"
                                 android:textColor="@color/sm_text_primary"
-                                android:textSize="26sp"
+                                android:textSize="22sp"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/poppins" />
 
@@ -204,7 +212,9 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/label_completed_tasks"
                                 android:textColor="@color/sm_text_secondary"
-                                android:textSize="13sp"
+                                android:textSize="12sp"
+                                android:maxLines="1"
+                                android:ellipsize="end"
                                 android:fontFamily="@font/poppins" />
                         </LinearLayout>
                     </LinearLayout>
@@ -227,7 +237,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/sm_surface">
 
@@ -268,8 +278,8 @@
                         android:id="@+id/seekDailyGoal"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:max="30"
-                        android:progress="4"
+                        android:max="10"
+                        android:progress="6"
                         android:progressTint="@color/sm_primary"
                         android:thumbTint="@color/sm_primary" />
 
@@ -304,7 +314,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
                 app:cardBackgroundColor="@color/sm_surface">
 
@@ -354,8 +364,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:background="@color/sm_border"
-                        android:marginStart="16dp"
-                        android:marginEnd="16dp" />
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp" />
 
                     <!-- Dark mode row -->
                     <LinearLayout

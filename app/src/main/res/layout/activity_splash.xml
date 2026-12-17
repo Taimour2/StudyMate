@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Splash screen: full indigo gradient, centered logo + tagline, wave at bottom -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_gradient_primary">
 
-    <!-- Bottom wave decoration -->
+    <!-- Wave decoration at bottom -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="@dimen/wave_height"
@@ -14,7 +13,7 @@
         android:src="@drawable/wave_overlay"
         android:contentDescription="@null" />
 
-    <!-- Center column: logo box + app name + tagline -->
+    <!-- Centered content: logo + app name + tagline -->
     <LinearLayout
         android:id="@+id/layoutSplashContent"
         android:layout_width="wrap_content"
@@ -22,14 +21,14 @@
         android:layout_gravity="center"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="16dp">
+        android:padding="24dp">
 
-        <!-- Logo rounded square -->
+        <!-- Logo tile -->
         <FrameLayout
-            android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
             android:background="@drawable/bg_tile_indigo"
-            android:padding="12dp">
+            android:padding="16dp">
 
             <ImageView
                 android:layout_width="match_parent"
@@ -40,38 +39,28 @@
 
         <!-- App name -->
         <TextView
-            android:id="@+id/tvSplashTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="28dp"
             android:text="@string/app_name"
             android:textColor="@color/white"
             android:textSize="40sp"
             android:textStyle="bold"
-            android:fontFamily="sans-serif-medium" />
+            android:fontFamily="@font/poppins"
+            android:letterSpacing="0.02" />
 
         <!-- Tagline -->
         <TextView
-            android:id="@+id/tvSplashTagline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:text="@string/tagline"
             android:textColor="#CCFFFFFF"
             android:textSize="16sp"
-            android:letterSpacing="0.05" />
-    </LinearLayout>
+            android:fontFamily="@font/poppins"
+            android:gravity="center"
+            android:letterSpacing="0.04" />
 
-    <!-- "STUDY PLANNER" label pinned to bottom center -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="24dp"
-        android:text="@string/study_planner"
-        android:textColor="#99FFFFFF"
-        android:textSize="12sp"
-        android:letterSpacing="0.15"
-        android:textStyle="bold" />
+    </LinearLayout>
 
 </FrameLayout>

@@ -85,17 +85,38 @@
                 android:text="@string/label_due_date" android:textColor="@color/sm_text_primary"
                 android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
 
+            <!-- Date row -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
                 android:orientation="horizontal" android:background="@drawable/bg_input"
                 android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="8dp">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@drawable/ic_calendar" android:layout_marginEnd="10dp"
+                    android:contentDescription="@null" />
                 <TextView android:id="@+id/tvDueDate" android:layout_width="0dp"
                     android:layout_height="wrap_content" android:layout_weight="1"
                     android:text="@string/hint_pick_date" android:textColor="@color/sm_text_secondary"
                     android:textSize="14sp" />
-                <ImageView android:id="@+id/ivPickDate" android:layout_width="48dp"
-                    android:layout_height="48dp" android:src="@drawable/ic_calendar"
-                    android:padding="12dp" android:contentDescription="@string/label_due_date" />
+                <ImageView android:id="@+id/ivPickDate" android:layout_width="40dp"
+                    android:layout_height="40dp" android:src="@drawable/ic_chevron_down"
+                    android:padding="10dp" android:contentDescription="@string/label_due_date" />
+            </LinearLayout>
+
+            <!-- Time row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
+                android:orientation="horizontal" android:background="@drawable/bg_input"
+                android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp"
+                android:layout_marginBottom="16dp">
+                <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@drawable/ic_timer_small" android:layout_marginEnd="10dp"
+                    android:contentDescription="@null" />
+                <TextView android:id="@+id/tvDueTime" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="Pick a time (optional)" android:textColor="@color/sm_text_secondary"
+                    android:textSize="14sp" />
+                <ImageView android:id="@+id/ivPickTime" android:layout_width="40dp"
+                    android:layout_height="40dp" android:src="@drawable/ic_chevron_down"
+                    android:padding="10dp" android:contentDescription="Pick time" />
             </LinearLayout>
 
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"

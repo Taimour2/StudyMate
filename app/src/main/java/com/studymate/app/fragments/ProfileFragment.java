@@ -2,9 +2,11 @@ package com.studymate.app.fragments;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -78,16 +80,19 @@ public class ProfileFragment extends Fragment {
         tvMemberSince.setText(since > 0
                 ? getString(R.string.label_member_since, DateUtils.formatDisplay(since)) : "");
 
-        // Daily goal SeekBar (30-480 min, step 15)
+        // Daily goal SeekBar: max=10, step=15 min → range 30–180 min
         int goalMin = prefs.getDailyGoalMinutes();
-        seekDailyGoal.setProgress(Math.max(0, Math.min(30, (goalMin - 30) / 15)));
+        // Clamp to valid range
+        goalMin = Math.max(30, Math.min(180, goalMin));
+        seekDailyGoal.setMax(10);
+        seekDailyGoal.setProgress((goalMin - 30) / 15);
         updateGoalLabel(goalMin);
         seekDailyGoal.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onStartTrackingTouch(SeekBar s) {}
             @Override public void onStopTrackingTouch(SeekBar s) {}
             @Override
             public void onProgressChanged(SeekBar s, int p, boolean fromUser) {
-                int mins = 30 + p * 15;
+                int mins = 30 + p * 15;  // 30, 45, 60 … 180
                 prefs.setDailyGoalMinutes(mins);
                 updateGoalLabel(mins);
             }
@@ -102,16 +107,15 @@ public class ProfileFragment extends Fragment {
         for (int i = 0; i < FOCUS_VALUES.length; i++) {
             if (FOCUS_VALUES[i] == savedFocus) { spinnerFocusLength.setSelection(i); break; }
         }
-        spinnerFocusLength.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+        spinnerFocusLength.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onItemSelected(android.widget.AdapterView<?> p, View v, int pos, long id) {
+            public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
                 prefs.setFocusMinutes(FOCUS_VALUES[pos]);
             }
-            @Override public void onNothingSelected(android.widget.AdapterView<?> p) {}
+            @Override public void onNothingSelected(AdapterView<?> p) {}
         });
 
-        // Dark mode switch — save pref and recreate activity to apply theme
-        // Use a flag to avoid triggering during initial setup
+        // Dark mode switch
         switchDarkMode.setChecked(prefs.isDarkMode());
         switchDarkMode.setOnCheckedChangeListener((btn, checked) -> {
             if (!isAdded()) return;
@@ -121,7 +125,7 @@ public class ProfileFragment extends Fragment {
             if (getActivity() != null) getActivity().recreate();
         });
 
-        // Tap name or avatar to edit name (btnEditName is gone in layout)
+        // Tap name or avatar to edit name
         tvProfileName.setOnClickListener(v -> showEditNameDialog());
         view.findViewById(R.id.ivProfileAvatar).setOnClickListener(v -> showEditNameDialog());
 
@@ -142,10 +146,7 @@ public class ProfileFragment extends Fragment {
 
     // Listen for task count stats
     private void attachTaskListener() {
-        String uid = FirebaseAuth.getInstance().getCurrentUser() != null
-                ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "";
-        if (uid.isEmpty()) return;
-
+        String uid = prefs.getEffectiveUid();
         taskListener = db.collection("users").document(uid).collection("tasks")
                 .addSnapshotListener((snapshots, e) -> {
                     if (!isAdded() || snapshots == null) return;
@@ -164,8 +165,8 @@ public class ProfileFragment extends Fragment {
         EditText et = new EditText(requireContext());
         et.setHint(getString(R.string.hint_new_name));
         et.setText(prefs.getUserName());
-        et.setInputType(android.text.InputType.TYPE_CLASS_TEXT
-                | android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        et.setInputType(InputType.TYPE_CLASS_TEXT
+                | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
 
         new AlertDialog.Builder(requireContext())
                 .setTitle(getString(R.string.label_edit_name))
@@ -184,9 +185,7 @@ public class ProfileFragment extends Fragment {
 
     // Update name in Firestore and prefs
     private void updateName(String name) {
-        String uid = FirebaseAuth.getInstance().getCurrentUser() != null
-                ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "";
-        if (uid.isEmpty()) return;
+        String uid = prefs.getEffectiveUid();
         try {
             db.collection("users").document(uid).update("name", name)
                     .addOnSuccessListener(v -> {
@@ -197,7 +196,7 @@ public class ProfileFragment extends Fragment {
                     .addOnFailureListener(e ->
                             Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_SHORT).show());
         } catch (Exception e) {
-            Toast.makeText(getContext(), R.string.toast_error_generic, Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), getString(R.string.toast_error_generic), Toast.LENGTH_SHORT).show();
         }
     }
 

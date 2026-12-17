@@ -49,6 +49,7 @@ public class TasksFragment extends Fragment implements TaskAdapter.TaskListener 
 
     private String activeFilter = "all"; // "all" | "pending" | "done"
     private String searchQuery  = "";
+    private String sortMode     = "date_asc"; // "date_asc" | "date_desc" | "priority"
 
     @Nullable
     @Override
@@ -92,7 +93,7 @@ public class TasksFragment extends Fragment implements TaskAdapter.TaskListener 
         chipAll.setOnClickListener(v     -> setFilter("all"));
         chipPending.setOnClickListener(v -> setFilter("pending"));
         chipDone.setOnClickListener(v    -> setFilter("done"));
-        chipSort.setOnClickListener(v    -> sortByDue());
+        chipSort.setOnClickListener(v -> showSortMenu(v));
 
         // Live search
         etSearch.addTextChangedListener(new TextWatcher() {
@@ -124,11 +125,11 @@ public class TasksFragment extends Fragment implements TaskAdapter.TaskListener 
         if (uid.isEmpty()) return;
 
         taskListener = db.collection("users").document(uid).collection("tasks")
-                .orderBy("dueMillis")
                 .addSnapshotListener((snapshots, e) -> {
                     if (!isAdded()) return;
                     if (e != null) {
-                        Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                        android.util.Log.e("Tasks", "Firestore error: " + e.getMessage());
+                        Toast.makeText(getContext(), "Error loading tasks: " + e.getMessage(), Toast.LENGTH_LONG).show();
                         return;
                     }
                     if (snapshots == null) return;
@@ -141,6 +142,8 @@ public class TasksFragment extends Fragment implements TaskAdapter.TaskListener 
                             allTasks.add(t);
                         }
                     }
+                    // Sort client-side — no Firestore index required
+                    applySortToAllTasks();
                     applyFilterAndSearch();
                 });
     }
@@ -168,18 +171,71 @@ public class TasksFragment extends Fragment implements TaskAdapter.TaskListener 
         rvTasks.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
         layoutEmptyState.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
 
-        // Task count label
+        // Task count label + completion %
         if (!filtered.isEmpty()) {
             tvTaskCount.setVisibility(View.VISIBLE);
-            tvTaskCount.setText(getString(R.string.label_task_count, filtered.size()));
+            int done = 0;
+            for (Task t : filtered) if (t.isCompleted()) done++;
+            int pct = (int) ((done / (float) filtered.size()) * 100);
+            String label = getString(R.string.label_task_count, filtered.size());
+            if (pct > 0) label += "  \u00B7  " + pct + "% done";
+            tvTaskCount.setText(label);
         } else {
             tvTaskCount.setVisibility(View.GONE);
         }
     }
 
-    // Sort allTasks by dueMillis ascending (Firestore already does this but re-sort after filter)
+    // Show a popup menu for sort options
+    private void showSortMenu(View anchor) {
+        android.widget.PopupMenu popup = new android.widget.PopupMenu(requireContext(), anchor);
+        popup.getMenu().add(0, 1, 0, "Date: Earliest first");
+        popup.getMenu().add(0, 2, 1, "Date: Latest first");
+        popup.getMenu().add(0, 3, 2, "Priority: High first");
+        popup.setOnMenuItemClickListener(item -> {
+            switch (item.getItemId()) {
+                case 1: sortMode = "date_asc";   break;
+                case 2: sortMode = "date_desc";  break;
+                case 3: sortMode = "priority";   break;
+            }
+            applySortToAllTasks();
+            applyFilterAndSearch();
+            return true;
+        });
+        popup.show();
+    }
+
+    // Apply the current sort mode to allTasks
+    private void applySortToAllTasks() {
+        switch (sortMode) {
+            case "date_desc":
+                allTasks.sort((a, b) -> Long.compare(b.getDueMillis(), a.getDueMillis()));
+                break;
+            case "priority":
+                allTasks.sort((a, b) -> priorityRank(a.getPriority()) - priorityRank(b.getPriority()));
+                break;
+            default: // date_asc — tasks without date go to end
+                allTasks.sort((a, b) -> {
+                    long ma = a.getDueMillis(), mb = b.getDueMillis();
+                    if (ma == 0 && mb == 0) return 0;
+                    if (ma == 0) return 1;   // no date → goes last
+                    if (mb == 0) return -1;
+                    return Long.compare(ma, mb);
+                });
+                break;
+        }
+    }
+
+    // High=0, Medium=1, Low=2 for sort
+    private int priorityRank(String p) {
+        if ("High".equals(p))   return 0;
+        if ("Medium".equals(p)) return 1;
+        return 2;
+    }
+
+    // Legacy kept for initial load
     private void sortByDue() {
-        allTasks.sort((a, b) -> Long.compare(a.getDueMillis(), b.getDueMillis()));
+        sortMode = "date_asc";
+        applySortToAllTasks();
         applyFilterAndSearch();
     }
 

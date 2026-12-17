@@ -14,20 +14,23 @@
         android:paddingStart="@dimen/screen_padding"
         android:paddingEnd="@dimen/screen_padding"
         android:paddingTop="16dp"
-        android:paddingBottom="24dp">
+        android:paddingBottom="32dp">
 
         <!-- ===== HEADER: date + greeting + avatar ===== -->
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:layout_marginBottom="16dp">
 
+            <!-- Date + Greeting -->
             <LinearLayout
-                android:id="@+id/layoutGreeting"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:orientation="vertical"
-                android:layout_centerVertical="true">
+                android:paddingEnd="12dp">
 
                 <TextView
                     android:id="@+id/tvDate"
@@ -36,43 +39,47 @@
                     android:textColor="@color/sm_primary"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.1" />
+                    android:letterSpacing="0.1"
+                    android:fontFamily="@font/poppins" />
 
                 <TextView
                     android:id="@+id/tvGreeting"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/sm_text_primary"
-                    android:textSize="26sp"
-                    android:textStyle="bold" />
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/poppins" />
             </LinearLayout>
 
+            <!-- Avatar circle -->
             <FrameLayout
+                android:id="@+id/layoutAvatar"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
                 android:background="@drawable/bg_avatar_circle"
                 android:clipToOutline="true">
 
-                <ImageView
-                    android:id="@+id/ivAvatar"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_profile"
-                    android:contentDescription="@string/cd_avatar" />
+                <TextView
+                    android:id="@+id/tvAvatarInitial"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:textColor="@color/sm_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/poppins" />
             </FrameLayout>
-        </RelativeLayout>
+        </LinearLayout>
 
-        <!-- ===== BANNER CARD — deep indigo, text overlay ===== -->
+        <!-- ===== BANNER CARD ===== -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardBanner"
             android:layout_width="match_parent"
-            android:layout_height="160dp"
+            android:layout_height="150dp"
             android:layout_marginBottom="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="0dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp"
             app:cardBackgroundColor="@color/sm_primaryDark">
 
             <ImageView
@@ -96,15 +103,17 @@
                     android:textColor="#99FFFFFF"
                     android:textSize="11sp"
                     android:letterSpacing="0.1"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:fontFamily="@font/poppins" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/study_space_title"
                     android:textColor="@color/white"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textSize="19sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/poppins" />
 
                 <TextView
                     android:id="@+id/tvOpenFocus"
@@ -113,7 +122,8 @@
                     android:text="@string/open_focus_timer"
                     android:textColor="#CCFFFFFF"
                     android:textSize="13sp"
-                    android:layout_marginTop="4dp" />
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/poppins" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
@@ -121,7 +131,7 @@
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="14dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp"
             app:cardBackgroundColor="@color/sm_surface">
@@ -144,7 +154,8 @@
                         android:text="@string/study_time_today"
                         android:textColor="@color/sm_text_primary"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:fontFamily="@font/poppins" />
 
                     <TextView
                         android:id="@+id/tvStudyProgress"
@@ -153,7 +164,8 @@
                         android:text="0 / 120 min"
                         android:textColor="@color/sm_primary"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:fontFamily="@font/poppins" />
                 </LinearLayout>
 
                 <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -169,17 +181,18 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- ===== STAT CARDS ROW ===== -->
+        <!-- ===== STAT CARDS ROW (Due Today & Pending) ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginBottom="12dp">
+            android:layout_marginBottom="14dp">
 
-            <!-- Due Today -->
+            <!-- Due Today Card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:minHeight="84dp"
                 android:layout_weight="1"
                 android:layout_marginEnd="6dp"
                 app:cardCornerRadius="16dp"
@@ -189,8 +202,9 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="84dp"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="14dp"
                     android:gravity="center_vertical">
 
                     <FrameLayout
@@ -207,8 +221,9 @@
                     </FrameLayout>
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
@@ -217,23 +232,28 @@
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="@color/sm_text_primary"
-                            android:textSize="24sp"
-                            android:textStyle="bold" />
+                            android:textSize="22sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/poppins" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/label_due_today"
                             android:textColor="@color/sm_text_secondary"
-                            android:textSize="12sp" />
+                            android:textSize="12sp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/poppins" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Pending -->
+            <!-- Pending Card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:minHeight="84dp"
                 android:layout_weight="1"
                 android:layout_marginStart="6dp"
                 app:cardCornerRadius="16dp"
@@ -243,14 +263,15 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:minHeight="84dp"
                     android:orientation="horizontal"
-                    android:padding="16dp"
+                    android:padding="14dp"
                     android:gravity="center_vertical">
 
                     <FrameLayout
                         android:layout_width="38dp"
                         android:layout_height="38dp"
-                        android:background="@drawable/bg_quote_card"
+                        android:background="@drawable/bg_tile_teal"
                         android:layout_marginEnd="10dp">
                         <ImageView
                             android:layout_width="20dp"
@@ -261,8 +282,9 @@
                     </FrameLayout>
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
@@ -271,26 +293,30 @@
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="@color/sm_text_primary"
-                            android:textSize="24sp"
-                            android:textStyle="bold" />
+                            android:textSize="22sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/poppins" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/label_pending"
                             android:textColor="@color/sm_text_secondary"
-                            android:textSize="12sp" />
+                            android:textSize="12sp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/poppins" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
         </LinearLayout>
 
-        <!-- ===== QUOTE CARD ===== -->
+        <!-- ===== MOTIVATIONAL QUOTE CARD ===== -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            app:cardCornerRadius="16dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
             app:cardBackgroundColor="@color/sm_primary_tint">
 
@@ -298,7 +324,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:padding="16dp"
+                android:padding="14dp"
                 android:gravity="center_vertical">
 
                 <ImageView
@@ -314,15 +340,148 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:textColor="@color/sm_primary"
-                    android:textSize="13sp" />
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="2dp"
+                    android:fontFamily="@font/poppins" />
 
                 <ImageView
                     android:id="@+id/ivRefreshQuote"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_refresh"
+                    android:padding="6dp"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@string/cd_refresh_quote" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ===== STUDY STREAK CARD ===== -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/sm_surface">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="14dp"
+                android:gravity="center_vertical">
+
+                <FrameLayout
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:src="@drawable/ic_refresh"
-                    android:padding="8dp"
-                    android:contentDescription="@string/cd_refresh_quote" />
+                    android:background="@drawable/bg_tile_indigo"
+                    android:layout_marginEnd="12dp">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_sparkle"
+                        android:contentDescription="@null" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Daily Study Streak"
+                        android:textColor="@color/sm_text_secondary"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/poppins" />
+
+                    <TextView
+                        android:id="@+id/tvStreak"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 days"
+                        android:textColor="@color/sm_text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/poppins" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvStreakBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔥"
+                    android:textSize="24sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ===== FEATURE: QUICK STUDY NOTES CARD ===== -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/sm_surface">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="6dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_edit"
+                        android:layout_marginEnd="8dp"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Quick Study Note"
+                        android:textColor="@color/sm_text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/poppins" />
+
+                    <TextView
+                        android:id="@+id/tvSaveNoteStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Auto-saved"
+                        android:textColor="@color/sm_teal"
+                        android:textSize="11sp"
+                        android:fontFamily="@font/poppins" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/etQuickNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="50dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="Write key formulas or notes for today..."
+                    android:textColorHint="@color/sm_text_hint"
+                    android:textColor="@color/sm_text_primary"
+                    android:textSize="13sp"
+                    android:padding="10dp"
+                    android:gravity="top|start"
+                    android:fontFamily="@font/poppins"
+                    android:inputType="textMultiLine" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
@@ -340,8 +499,9 @@
                 android:layout_weight="1"
                 android:text="@string/next_up"
                 android:textColor="@color/sm_text_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/poppins" />
 
             <TextView
                 android:id="@+id/tvSeeAll"
@@ -351,7 +511,8 @@
                 android:textColor="@color/sm_primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                android:padding="4dp" />
+                android:padding="4dp"
+                android:fontFamily="@font/poppins" />
         </LinearLayout>
 
         <!-- Next-up rows added programmatically -->
@@ -370,6 +531,7 @@
             android:textSize="14sp"
             android:gravity="center"
             android:padding="16dp"
+            android:fontFamily="@font/poppins"
             android:visibility="gone" />
 
     </LinearLayout>

@@ -13,6 +13,7 @@ import com.studymate.app.R;
 import com.studymate.app.models.StudyLog;
 import com.studymate.app.utils.DateUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // RecyclerView adapter for study session history list
@@ -23,13 +24,13 @@ public class StudyLogAdapter extends RecyclerView.Adapter<StudyLogAdapter.LogVie
         void onLogLongClick(StudyLog log);
     }
 
-    private final Context     context;
-    private final List<StudyLog> logs;
-    private final LogListener listener;
+    private final Context        context;
+    private final List<StudyLog> logs;     // adapter owns this copy
+    private final LogListener    listener;
 
     public StudyLogAdapter(Context context, List<StudyLog> logs, LogListener listener) {
         this.context  = context;
-        this.logs     = logs;
+        this.logs     = new ArrayList<>(logs); // defensive copy — never shared
         this.listener = listener;
     }
 

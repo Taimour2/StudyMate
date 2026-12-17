@@ -1,5 +1,8 @@
 package com.studymate.app.activities;
 
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -13,7 +16,6 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -49,6 +51,7 @@ public class StudyLogActivity extends AppCompatActivity implements StudyLogAdapt
 
     private DatabaseReference dbRef;
     private ValueEventListener logListener;
+    private PrefsManager prefs;
 
     // Progress bar colors cycling through indigo → teal → light indigo
     private static final int[] BAR_COLORS = {
@@ -61,10 +64,11 @@ public class StudyLogActivity extends AppCompatActivity implements StudyLogAdapt
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        prefs = new PrefsManager(this);
+
         // Apply dark mode
-        new PrefsManager(this).isDarkMode();
         AppCompatDelegate.setDefaultNightMode(
-                new PrefsManager(this).isDarkMode()
+                prefs.isDarkMode()
                         ? AppCompatDelegate.MODE_NIGHT_YES
                         : AppCompatDelegate.MODE_NIGHT_NO);
 
@@ -92,45 +96,72 @@ public class StudyLogActivity extends AppCompatActivity implements StudyLogAdapt
         rvStudyLogs.setNestedScrollingEnabled(false);
         rvStudyLogs.setAdapter(adapter);
 
-        // Firebase RTDB ref
-        String uid = FirebaseAuth.getInstance().getCurrentUser() != null
-                ? FirebaseAuth.getInstance().getCurrentUser().getUid() : "";
+        // Firebase RTDB ref with effective UID resolution
+        String uid = prefs.getEffectiveUid();
         dbRef = FirebaseDatabase.getInstance().getReference("studyLogs").child(uid);
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        attachListener();
+        // Show local logs immediately so screen is never blank
+        loadLocalLogs();
+        // Then try to get Firebase data (will update if available)
+        if (dbRef != null) attachListener();
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        if (logListener != null) dbRef.removeEventListener(logListener);
+        if (dbRef != null && logListener != null) dbRef.removeEventListener(logListener);
     }
 
     private void attachListener() {
         logListener = new ValueEventListener() {
             @Override
             public void onDataChange(DataSnapshot snapshot) {
-                logs.clear();
+                // Start from local logs, then merge Firebase data on top
+                // so we never lose locally-saved sessions
+                List<StudyLog> merged = new ArrayList<>();
+
+                // 1. Load local logs first
+                try {
+                    String json = prefs.getLocalLogsJson();
+                    org.json.JSONArray array = new org.json.JSONArray(
+                            json != null && !json.isEmpty() ? json : "[]");
+                    for (int i = 0; i < array.length(); i++) {
+                        org.json.JSONObject obj = array.getJSONObject(i);
+                        merged.add(new StudyLog(
+                                obj.optString("id", "l_" + i),
+                                obj.optString("subject", "Other"),
+                                obj.optInt("minutes", 0),
+                                obj.optLong("timestamp", 0)));
+                    }
+                } catch (Exception ignored) {}
+
+                // 2. Merge Firebase logs, deduplicating by ID
+                java.util.Set<String> seenIds = new java.util.HashSet<>();
+                for (StudyLog l : merged) seenIds.add(l.getId());
+
                 for (DataSnapshot child : snapshot.getChildren()) {
                     try {
                         String id      = child.getKey();
+                        if (id != null && seenIds.contains(id)) continue; // already have it
                         String subject = child.child("subject").getValue(String.class);
                         Long   minLong = child.child("minutes").getValue(Long.class);
                         Long   ts      = child.child("timestamp").getValue(Long.class);
                         if (subject == null) subject = "Other";
                         int minutes    = minLong != null ? minLong.intValue() : 0;
                         long timestamp = ts      != null ? ts : 0L;
-                        logs.add(new StudyLog(id, subject, minutes, timestamp));
+                        merged.add(new StudyLog(id, subject, minutes, timestamp));
+                        if (id != null) seenIds.add(id);
                     } catch (Exception ignored) {}
                 }
 
-                // Sort newest first
-                Collections.sort(logs, (a, b) -> Long.compare(b.getTimestamp(), a.getTimestamp()));
-
+                // 3. Sort newest first and display
+                Collections.sort(merged, (a, b) -> Long.compare(b.getTimestamp(), a.getTimestamp()));
+                logs.clear();
+                logs.addAll(merged);
                 adapter.updateList(logs);
                 updateSummary();
 
@@ -141,10 +172,36 @@ public class StudyLogActivity extends AppCompatActivity implements StudyLogAdapt
 
             @Override
             public void onCancelled(DatabaseError error) {
-                Toast.makeText(StudyLogActivity.this, error.getMessage(), Toast.LENGTH_SHORT).show();
+                // Firebase failed — local logs already shown, nothing to do
+                android.util.Log.w("StudyLog", "Firebase cancelled: " + error.getMessage());
             }
         };
         dbRef.addValueEventListener(logListener);
+    }
+
+    private void loadLocalLogs() {
+        logs.clear();
+        try {
+            String json = prefs.getLocalLogsJson();
+            org.json.JSONArray array = new org.json.JSONArray(
+                    json != null && !json.isEmpty() ? json : "[]");
+            for (int i = 0; i < array.length(); i++) {
+                org.json.JSONObject obj = array.getJSONObject(i);
+                String id      = obj.optString("id", "log_" + i);
+                String subject = obj.optString("subject", "Other");
+                int    minutes = obj.optInt("minutes", 0);
+                long timestamp = obj.optLong("timestamp", 0);
+                logs.add(new StudyLog(id, subject, minutes, timestamp));
+            }
+        } catch (Exception ignored) {}
+
+        Collections.sort(logs, (a, b) -> Long.compare(b.getTimestamp(), a.getTimestamp()));
+        adapter.updateList(logs);
+        updateSummary();
+
+        boolean empty = logs.isEmpty();
+        rvStudyLogs.setVisibility(empty ? View.GONE  : View.VISIBLE);
+        tvEmptyLogs.setVisibility(empty ? View.VISIBLE : View.GONE);
     }
 
     /**
@@ -155,8 +212,6 @@ public class StudyLogActivity extends AppCompatActivity implements StudyLogAdapt
      */
     private void updateSummary() {
         int total = 0;
-        // Use LinkedHashMap so we preserve insertion order for now;
-        // we'll sort by value after.
         Map<String, Integer> subjectMap = new LinkedHashMap<>();
         for (StudyLog log : logs) {
             total += log.getMinutes();
@@ -203,7 +258,7 @@ public class StudyLogActivity extends AppCompatActivity implements StudyLogAdapt
             tvMin.setText(minutes + " min");
             tvMin.setTextColor(getColor(R.color.sm_text_primary));
             tvMin.setTextSize(13f);
-            tvMin.setTypeface(null, android.graphics.Typeface.BOLD);
+            tvMin.setTypeface(null, Typeface.BOLD);
 
             row.addView(tvSubject);
             row.addView(tvMin);
@@ -220,13 +275,13 @@ public class StudyLogActivity extends AppCompatActivity implements StudyLogAdapt
             bar.setProgress(minutes);
 
             // Tint the progress bar with the cycling color
-            android.graphics.PorterDuff.Mode mode = android.graphics.PorterDuff.Mode.SRC_IN;
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
             if (bar.getProgressDrawable() != null) {
                 bar.getProgressDrawable().setColorFilter(barColor, mode);
             }
             // Track (background) in sm_ring_track
-            android.graphics.drawable.LayerDrawable ld =
-                    (android.graphics.drawable.LayerDrawable) bar.getProgressDrawable();
+            LayerDrawable ld =
+                    (LayerDrawable) bar.getProgressDrawable();
             if (ld != null && ld.getNumberOfLayers() > 0) {
                 ld.getDrawable(0).setColorFilter(0xFFDDDAF7, mode); // sm_ring_track
             }
@@ -243,15 +298,30 @@ public class StudyLogActivity extends AppCompatActivity implements StudyLogAdapt
 
     private void deleteLog(StudyLog log) {
         try {
-            dbRef.child(log.getId()).removeValue()
-                    .addOnSuccessListener(v ->
-                            Toast.makeText(this, getString(R.string.toast_log_deleted),
-                                    Toast.LENGTH_SHORT).show())
-                    .addOnFailureListener(e ->
-                            Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show());
+            if (dbRef != null) {
+                dbRef.child(log.getId()).removeValue();
+            }
+            // Remove from local JSON fallback as well
+            removeLocalLog(log.getId());
+            Toast.makeText(this, getString(R.string.toast_log_deleted), Toast.LENGTH_SHORT).show();
+            loadLocalLogs();
         } catch (Exception e) {
             Toast.makeText(this, getString(R.string.toast_error_generic), Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void removeLocalLog(String id) {
+        try {
+            String json = prefs.getLocalLogsJson();
+            org.json.JSONArray array    = new org.json.JSONArray(
+                    json != null && !json.isEmpty() ? json : "[]");
+            org.json.JSONArray newArray = new org.json.JSONArray();
+            for (int i = 0; i < array.length(); i++) {
+                org.json.JSONObject obj = array.getJSONObject(i);
+                if (!id.equals(obj.optString("id", ""))) newArray.put(obj);
+            }
+            prefs.setLocalLogsJson(newArray.toString());
+        } catch (Exception ignored) {}
     }
 
     private int dpToPx(int dp) {

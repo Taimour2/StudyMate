@@ -17,6 +17,7 @@ import com.studymate.app.R;
 import com.studymate.app.models.Task;
 import com.studymate.app.utils.DateUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // RecyclerView adapter â€” displays task cards matching the Figma design
@@ -30,12 +31,12 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     }
 
     private final Context      context;
-    private final List<Task>   tasks;
+    private final List<Task>   tasks;   // adapter's own copy — never shared with fragment
     private final TaskListener listener;
 
     public TaskAdapter(Context context, List<Task> tasks, TaskListener listener) {
         this.context  = context;
-        this.tasks    = tasks;
+        this.tasks    = new ArrayList<>(tasks); // defensive copy
         this.listener = listener;
     }
 
@@ -86,7 +87,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     @Override
     public int getItemCount() { return tasks.size(); }
 
-    // Replace list contents and redraw
+    // Replace list contents and redraw — always copies so the adapter owns its data
     public void updateList(List<Task> newList) {
         tasks.clear();
         tasks.addAll(newList);

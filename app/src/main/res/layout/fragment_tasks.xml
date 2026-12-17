@@ -85,10 +85,10 @@
 
                 <TextView android:id="@+id/chipSort"
                     android:layout_width="wrap_content" android:layout_height="36dp"
-                    android:text="@string/chip_sort" android:textColor="@color/sm_text_primary"
+                    android:text="⇅  Sort" android:textColor="@color/sm_text_primary"
                     android:background="@drawable/bg_chip_unselected"
-                    android:paddingStart="16dp" android:paddingEnd="16dp"
-                    android:gravity="center" android:textSize="14sp" />
+                    android:paddingStart="14dp" android:paddingEnd="14dp"
+                    android:gravity="center" android:textSize="13sp" />
             </LinearLayout>
         </HorizontalScrollView>
 
