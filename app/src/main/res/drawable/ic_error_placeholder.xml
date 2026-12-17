@@ -3,7 +3,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="200dp" android:height="100dp"
     android:viewportWidth="200" android:viewportHeight="100">
-    <rect android:width="200" android:height="100" android:color="#EEF2FF"/>
+    <path
+        android:fillColor="#EEF2FF"
+        android:pathData="M0,0 L200,0 L200,100 L0,100 Z" />
     <path android:fillColor="@color/colorPrimary"
         android:pathData="M85,30 L115,30 L115,70 L85,70 Z" />
 </vector>

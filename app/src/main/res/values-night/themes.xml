@@ -1,5 +1,6 @@
 <resources>
-    <!-- Dark overrides -->
+
+    <!-- Dark-mode overrides — parent is the light theme so shapes are inherited -->
     <style name="Theme.StudyMate" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -11,15 +12,18 @@
         <item name="android:textColorPrimary">@color/white</item>
         <item name="android:textColorSecondary">#9CA3AF</item>
         <item name="android:windowBackground">@color/colorBackgroundDark</item>
+        <!-- Shape styles are defined in values/themes.xml and resolved at runtime -->
         <item name="shapeAppearanceSmallComponent">@style/ShapeSmall</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeMedium</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeLarge</item>
     </style>
 
+    <!-- Splash stays indigo even in dark mode -->
     <style name="Theme.StudyMate.Splash" parent="Theme.StudyMate">
         <item name="android:windowBackground">@color/colorPrimary</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:statusBarColor">@color/colorPrimary</item>
         <item name="android:navigationBarColor">@color/colorPrimary</item>
     </style>
+
 </resources>

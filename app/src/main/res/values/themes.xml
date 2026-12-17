@@ -1,5 +1,8 @@
 <resources>
-    <!-- Base theme: DayNight so dark mode works automatically -->
+
+    <!-- ============================================================
+         Main app theme — MaterialComponents DayNight (auto dark mode)
+         ============================================================ -->
     <style name="Theme.StudyMate" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -11,16 +14,12 @@
         <item name="android:textColorPrimary">@color/colorTextPrimary</item>
         <item name="android:textColorSecondary">@color/colorTextSecondary</item>
         <item name="android:windowBackground">@color/colorBackground</item>
-        <!-- Shapes -->
         <item name="shapeAppearanceSmallComponent">@style/ShapeSmall</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeMedium</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeLarge</item>
     </style>
 
-    <!-- No-action-bar variant used by most screens -->
-    <style name="Theme.StudyMate.NoActionBar" parent="Theme.StudyMate" />
-
-    <!-- Splash: fullscreen, indigo gradient -->
+    <!-- Splash screen: solid primary colour, fullscreen -->
     <style name="Theme.StudyMate.Splash" parent="Theme.StudyMate">
         <item name="android:windowBackground">@color/colorPrimary</item>
         <item name="android:windowFullscreen">true</item>
@@ -28,20 +27,19 @@
         <item name="android:navigationBarColor">@color/colorPrimary</item>
     </style>
 
-    <!-- Shapes -->
+    <!-- ============================================================
+         Shape appearances — defined ONCE here, referenced everywhere
+         ============================================================ -->
     <style name="ShapeSmall" parent="ShapeAppearance.MaterialComponents.SmallComponent">
         <item name="cornerSize">8dp</item>
     </style>
+
     <style name="ShapeMedium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
         <item name="cornerSize">12dp</item>
     </style>
+
     <style name="ShapeLarge" parent="ShapeAppearance.MaterialComponents.LargeComponent">
         <item name="cornerSize">16dp</item>
     </style>
 
-    <!-- Toolbar with back arrow -->
-    <style name="Theme.StudyMate.Toolbar" parent="Theme.StudyMate">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
 </resources>
